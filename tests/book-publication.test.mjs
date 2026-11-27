@@ -156,9 +156,11 @@ describe('generated book renderer boundary', () => {
       const html = readFileSync(builtRoutePath(book.route), 'utf8');
       expect(html).toContain(book.title);
       expect(html).toContain(book.introductionHtml);
-      expect(html).toContain(book.latestEdition.version);
+      expect(html).toContain(book.current_form);
+      expect(html).toContain(book.translation_note);
+      expect(html).not.toContain(book.latestEdition.date);
       if (book.cover) expect(html).toContain(`src="${book.cover}"`);
-      if (!book.download) expect(html).toContain('本站不提供下载。');
+      if (!book.download) expect(html).toContain('本站目前不提供本书的电子版下载。');
     }
   });
 });

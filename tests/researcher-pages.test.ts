@@ -60,7 +60,7 @@ describe('canonical researcher detail and research hub entry', () => {
     const paragraphs = [...intro.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(([, content]) => textContent(content));
     expect(paragraphs).toEqual(getPublicResearchers().find((record) => record.id === 'researcher-andrey-maidansky')!.editorial!.introduction.map((paragraph) => paragraph.replace(/\*\*/g, '')));
     expect(intro).toContain('<strong>');
-    expect(main).toContain('aria-label="当前位置"');
+    expect(main).not.toContain('aria-label="当前位置"');
     expect([...main.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)]
       .map(([, content]) => textContent(content)))
       .toEqual(['简介', '本站译文']);
@@ -68,14 +68,17 @@ describe('canonical researcher detail and research hub entry', () => {
     expect(html).not.toMatch(/section-layout--indexed|class="section-layout__toc"/);
   });
 
-  it.each(getPublicResearchers())('uses the shared research breadcrumb without duplicate navigation on $name', (researcher) => {
+  it.each(getPublicResearchers())('opens with the identity without breadcrumb navigation on $name', (researcher) => {
     const href = `/research/researchers/${researcher.id.replace(/^researcher-/, '')}/`;
-    const main = mainContent(builtPage(href));
+    const html = builtPage(href);
+    const main = mainContent(html);
     expect(main).not.toContain('aria-label="研究专题"');
-    const parent = main.match(/<nav\b[^>]*aria-label="当前位置"[^>]*>([\s\S]*?)<\/nav>/)![1];
-    expect(links(parent)).toEqual([{ href: '/', label: '首页' }, { href: '/research/', label: '研究' }]);
-    expect(textContent(parent)).toContain(researcher.name);
-    expect(parent).toContain(`aria-current="page">${researcher.name}</span>`);
+    expect(main).not.toContain('class="breadcrumbs"');
+    expect(main).not.toContain('section-layout__breadcrumb');
+    expect(html).not.toContain('"BreadcrumbList"');
+    const header = main.match(/<header class="page-header">([\s\S]*?)<\/header>/)![1];
+    expect(textContent(header)).toContain(researcher.name);
+    expect(textContent(header)).toContain(researcher.originalName);
     expect(routeExists('/research/researchers/')).toBe(true);
   });
 
@@ -111,6 +114,7 @@ describe('canonical researcher detail and research hub entry', () => {
     expect(textContent(main)).not.toContain('学术入口');
     const header = main.match(/<header class="page-header">([\s\S]*?)<\/header>/)![1];
     expect(header).toContain('aria-label="学术资料"');
+    expect(declaration('.researcher-resources', 'margin')).toBe('32px 0 0');
     expect(intro).not.toContain('aria-label="学术资料"');
     for (const resource of researcher.resources) expect(links(main).filter((link) => link.href === resource.url)).toHaveLength(1);
     expect(textContent(resources)).not.toMatch(/官方网站|文章来源/);

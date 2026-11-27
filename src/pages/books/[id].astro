@@ -7,35 +7,19 @@ import { bookNode } from '../../lib/structured-data';
 
 export async function getStaticPaths() {
   const books = await getBooks();
-  return books.map((book) => ({
-    params: { id: book.id },
-    props: { book },
-  }));
+  return books.map((book) => ({ params: { id: book.id }, props: { book } }));
 }
 
 interface Props { book: Book; }
 const { book } = Astro.props;
-const editions = [...book.editions].reverse();
 ---
 
 <BaseLayout
   title={book.title}
-  description={`《${book.title}》的出版身份、版次记录与译者引言。`}
+  description={`《${book.title}》的书目信息、内容简介与译本说明。`}
   jsonLd={bookNode(Astro.url, book)}
 >
-  <SectionLayout pinned modifier="book-page">
-    <aside class="book-edition-index" slot="aside" aria-labelledby="book-edition-index-heading">
-      <p class="book-edition-index__heading" id="book-edition-index-heading">版次记录</p>
-      <ul class="book-edition-index__list">
-        {editions.map((edition) => (
-          <li>
-            <p class="book-edition-index__version">{edition.version}</p>
-            <time datetime={edition.date}>{edition.date}</time>
-          </li>
-        ))}
-      </ul>
-    </aside>
-
+  <SectionLayout modifier="book-page">
     <Breadcrumbs slot="breadcrumb" items={[
       { label: '书籍', href: '/books/' },
       { label: book.title },
@@ -62,59 +46,39 @@ const editions = [...book.editions].reverse();
         )}
 
         <div class="book-header__identity">
-          {/* 事实表只放“这本书是什么”：作者、原著初版年份、体裁、原文出处、版次、权利。
-              本站对这份记录的维护形态（category）属于发布元数据，不在这里展示。
-              体裁取 work_type，与 /books 列表页的“1997 · 专著”同一口径。 */}
           <dl class="fact-list">
-            <div><dt>作者</dt><dd>{book.author}</dd></div>
-            {book.original_year && <div><dt>原著初版</dt><dd>{book.original_year}</dd></div>}
+            <div><dt>责任者</dt><dd>{book.author}</dd></div>
             {book.work_type && <div><dt>体裁</dt><dd>{book.work_type}</dd></div>}
             {book.original_source && <div><dt>原文出处</dt><dd>{book.original_source}</dd></div>}
-            <div class="book-detail__edition">
-              <dt>当前版次</dt>
-              <dd>
-                <span class="book-detail__version">{book.latestEdition.version}</span>
-                <span aria-hidden="true">·</span>
-                <time datetime={book.latestEdition.date}>{book.latestEdition.date}</time>
-              </dd>
-            </div>
-            <div class="book-detail__access">
-              <dt>获取与权利</dt>
-              <dd>
-                {book.rights && <p>{book.rights}</p>}
-                {book.download
-                  ? <p><a href={book.download.href}>{book.download.label}</a></p>
-                  : <p>本站不提供下载。</p>}
-              </dd>
-            </div>
+            {book.current_form && <div><dt>当前译本</dt><dd>{book.current_form}</dd></div>}
           </dl>
         </div>
 
         <section class="prose prose--section book-introduction" aria-labelledby="introduction-heading">
-          <h2 id="introduction-heading">译者引言</h2>
+          <h2 id="introduction-heading">内容简介</h2>
           <div set:html={book.introductionHtml} />
         </section>
       </div>
 
-      <section class="book-editions" aria-labelledby="book-editions-heading">
-        <h2 id="book-editions-heading">版次记录</h2>
-        <ol class="record-list" role="list">
-          {editions.map((edition) => (
-            <li>
-              <p class="record__meta"><time datetime={edition.date}>{edition.date}</time></p>
-              <h3 class="record__title">{edition.version}</h3>
-              {edition.note && <p class="record__note">{edition.note}</p>}
-              {edition.checksum && <p class="book-checksum">{edition.checksum}</p>}
-            </li>
-          ))}
-        </ol>
-        {book.errata && book.errata.length > 0 && (
-          <section class="prose prose--section book-errata" aria-labelledby="book-errata-heading">
-            <h2 id="book-errata-heading">勘误</h2>
-            <ul>{book.errata.map((item) => <li>{item}</li>)}</ul>
-          </section>
-        )}
+      {book.translation_note && (
+        <section class="prose prose--section book-reading-section" aria-labelledby="translation-note-heading">
+          <h2 id="translation-note-heading">译本说明</h2>
+          <p>{book.translation_note}</p>
+        </section>
+      )}
+      <section class="prose prose--section book-reading-section" aria-labelledby="access-heading">
+        <h2 id="access-heading">获取方式</h2>
+        {book.download
+          ? <p><a href={book.download.href}>{book.download.label}</a></p>
+          : <p>本站目前不提供本书的电子版下载。</p>}
+        {book.rights && <p>{book.rights}</p>}
       </section>
+      {book.errata && book.errata.length > 0 && (
+        <section class="prose prose--section book-reading-section" aria-labelledby="book-errata-heading">
+          <h2 id="book-errata-heading">勘误</h2>
+          <ul>{book.errata.map((item) => <li>{item}</li>)}</ul>
+        </section>
+      )}
     </article>
   </SectionLayout>
 </BaseLayout>

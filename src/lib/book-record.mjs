@@ -22,6 +22,8 @@ export const BookSchema = z.object({
   title: z.string().trim().min(1),
   original_title: z.string().trim().min(1).optional(),
   author: z.string().trim().min(1),
+  current_form: z.string().trim().min(1).optional(),
+  translation_note: z.string().trim().min(1).optional(),
   cover: z.string().regex(/^\/covers\/[a-z0-9-]+\.(?:jpg|png|webp)$/).optional(),
   /** 原文出处：这段文字原本在哪本书/文集里，不是“翻译时用的印本”那种底本概念。 */
   original_source: z.string().trim().min(1).optional(),

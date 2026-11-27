@@ -17,7 +17,7 @@ export type BookEdition = z.infer<typeof BookSchema>['editions'][number];
 export interface Book extends z.infer<typeof BookSchema> {
   id: string;
   route: string;
-  /** 译者引言：由小组撰写的介绍性文字，不是书籍正文。 */
+  /** 内容简介：由小组撰写的介绍性文字，不是书籍正文。 */
   introductionHtml: string;
   latestEdition: BookEdition;
 }

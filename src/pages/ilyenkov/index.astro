@@ -26,8 +26,8 @@ const CardLink = wikipedia ? 'a' : 'div';
   <SectionLayout pinned modifier="section-index">
     <div class="prose prose--section person-intro ilyenkov-intro">
       <div class="ilyenkov-opening">
-        {/* 字号按字数收缩，姓名始终排在一行。 */}
-        <h1 class="ilyenkov-opening__name" style={`--name-length: ${[...ilyenkov.identity].length}`}>{ilyenkov.identity}</h1>
+        {/* 与研究者页共用固定字号，窄屏允许姓名自然换行。 */}
+        <h1 class="ilyenkov-opening__name">{ilyenkov.identity}</h1>
         {/* 卡片像维基的信息框一样紧随姓名：宽屏浮在段首右侧，窄屏排到第一段之后。 */}
         {(wikipedia || portrait) && (
           <div class="wiki-card">

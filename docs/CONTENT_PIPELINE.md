@@ -170,8 +170,8 @@ Readings 详情页仍通过 `getPublicReadings()` 读取全部获准活动，没
 ## 网站书籍成稿
 
 `scripts/sync-books.mjs` 使用 `src/lib/book-record.mjs` 校验所选成稿的 front matter，
-保留 Markdown 译者引言，写入 `books.json`。`src/lib/books.ts` 编译引言，派生路由与最新版次，
-书籍按 ID 字典序、版次按日期升序排列，最后一条为最新显示版次；文集内保留书籍顺序。
+保留 Markdown 内容简介与译本说明，写入 `books.json`。`src/lib/books.ts` 编译简介并派生路由，
+书籍按 ID 字典序排列；文集内保留书籍顺序。内部版次记录不在详情页展示。
 输入字段、选择范围及撤回规则见[记录位置与格式](PUBLICATION.md#记录位置与格式)。
 
 ## Archive 分类投影

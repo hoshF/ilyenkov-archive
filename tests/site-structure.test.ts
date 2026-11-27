@@ -293,13 +293,13 @@ describe('website-approved data adapter', () => {
     ]);
     expect(main.match(/class="record__summary"/g)).toHaveLength(getPublicResearchers().length + 2);
     expect(declaration('.research-hub .record__original', 'margin')).toBe('4px 0 0');
-    expect(declaration('.research-hub .record__summary', 'margin')).toBe('9px 0 0');
+    expect(declaration('.research-hub .record__summary', 'margin')).toBe('8px 0 0');
 
     // 深链接只保留标题自身的跳转留白；移动端沿用同一契约。
     for (const media of ['', '@media (max-width: 600px)']) {
       const heading = {
-        ...declarationsFor('.research-series h2'),
-        ...declarationsFor('.research-series h2', media),
+        ...declarationsFor('.research-series > h2'),
+        ...declarationsFor('.research-series > h2', media),
       };
       expect(heading['scroll-margin-top']).toBe('32px');
     }
@@ -322,15 +322,17 @@ describe('website-approved data adapter', () => {
   it('uses one restrained type scale across public page families', () => {
     const scale = declarationsFor(':root');
     expect(scale['--text-meta']).toBe('.875rem');
-    expect(scale['--text-secondary']).toBe('.9375rem');
+    expect(scale['--text-secondary']).toBe('var(--text-body)');
     expect(scale['--text-body']).toBe('1rem');
-    expect(scale['--text-item']).toBe('1.0625rem');
-    expect(scale['--text-section']).toBe('1.1875rem');
+    expect(scale['--text-item']).toBe('var(--text-body)');
+    expect(scale['--text-intro']).toBe('1.125rem');
+    expect(rules.filter(rule => rule.media && rule.declarations['--text-intro'])).toEqual([]);
+    expect(scale['--text-section']).toBe('var(--text-intro)');
     expect(scale['--text-page']).toBe('1.5rem');
     expect(scale['--text-display']).toBeUndefined();
 
     expect(declaration('.breadcrumbs', 'font-size')).toBe('var(--text-meta)');
-    expect(declaration('.page-title', 'font-size')).toBe('var(--text-page)');
+    expect(declaration('.page-title', 'font-size')).toBe('var(--text-intro)');
     expect(declaration('.document-header h1', 'font-size')).toBe('var(--text-page)');
     expect(declaration('.prose', 'font-size')).toBe('var(--text-body)');
 
@@ -458,7 +460,7 @@ describe('website-approved data adapter', () => {
     expect(declaration('.reading-page .site-header', 'display', '@media (max-width: 600px)')).toBe('none');
     expect(declaration('.prose', 'font-size')).toBe('var(--text-body)');
     expect(declaration('.prose', 'line-height')).toBe('1.8');
-    expect(declaration('.prose p', 'margin')).toBe('1em 0');
+    expect(declaration('.prose p', 'margin')).toBe('.75em 0');
     expect(declaration('.reading-page .section-layout--reading', 'width', '@media (max-width: 600px)')).toContain('100% - 40px');
   });
 
@@ -555,9 +557,9 @@ describe('website-approved data adapter', () => {
     expect(mark.position).toBe('absolute');
     expect(mark.width).toBe('2px');
     expect(mark.background).toBe('var(--accent)');
-    // 同一条注释里的后续段落有间距，条目之间的间距不变。
+    // 同一条注释里的后续段落与条目之间都保留明确间隔。
     expect(declaration('.reading-page .prose .footnotes li p + p', 'margin-top')).toBeDefined();
-    expect(declaration('.reading-page .prose .footnotes li + li', 'margin-top')).toBe('.35em');
+    expect(declaration('.reading-page .prose .footnotes li + li', 'margin-top')).toBe('8px');
     // 减少动画时不做长距离平滑滚动；默认仍保持平滑。
     expect(declaration('html', 'scroll-behavior')).toBe('smooth');
     expect(declaration('html', 'scroll-behavior', '@media (prefers-reduced-motion: reduce)')).toBe('auto');
@@ -582,9 +584,10 @@ describe('website-approved data adapter', () => {
     const [paragraphGap] = em(declaration('.reading-page .prose p', 'margin')!);
     expect(paragraphGap).toBeLessThan(1);
     expect(paragraphGap).toBeGreaterThanOrEqual(.6);
-    // 小节标题离上文远、离下文近：上距至少是下距的四倍。
+    // 小节标题离上文远、离下文近：上距是下距的两倍。
     const [above, , below] = em(declaration('.reading-page .prose h2', 'margin')!);
-    expect(above / below).toBeGreaterThanOrEqual(4);
+    expect(above).toBe(32);
+    expect(below).toBe(16);
     // 题名换行均衡；注释条目之间有间隔，条内段落不再叠加段距。
     expect(declaration('.document-header h1', 'text-wrap')).toBe('balance');
     expect(declaration('.reading-page .prose .footnotes li + li', 'margin-top')).toBeDefined();
@@ -710,7 +713,7 @@ describe('website-approved data adapter', () => {
       expect(declaration(selector, 'position'), selector).toBe('sticky');
       expect(declaration(selector, 'top'), selector).toBe('var(--section-top)');
     }
-    for (const selector of ['.research-series h2', '.prose h2']) {
+    for (const selector of ['.research-series > h2', '.prose h2']) {
       for (const media of ['', '@media (max-width: 600px)']) {
         const heading = { ...declarationsFor(selector), ...declarationsFor(selector, media) };
         expect(heading['scroll-margin-top'], `${selector} ${media}`).toBe('32px');
@@ -848,7 +851,7 @@ describe('website-approved data adapter', () => {
     expect(declaration('.entrance-grid', 'grid-template-columns', '@media (max-width: 600px)')).toBe('1fr');
     expect(declaration('.ilyenkov-entrances', 'border-top')).toBe('1px solid var(--line)');
     expect(declaration('.entrance-card__label:after', 'content')).toBe('" →"');
-    // 标签沿用首页定位句的字形，窄屏一起收小。
+    // 标签沿用首页定位句的字形，各屏幕宽度一致。
     for (const property of ['color', 'font-size', 'font-weight', 'letter-spacing', 'line-height']) {
       expect(declaration('.ilyenkov-entrances__label', property)).toBe(declaration('.home-positioning', property));
     }
@@ -1071,26 +1074,20 @@ describe('public navigation', () => {
     expect(navRule['margin-left']).toBeDefined();
     // 刊名与导航仅用留白分隔。
     expect(declaration('.site-header__identity', 'border-bottom')).toBe('0');
-    expect(declaration('.site-header__identity', 'padding-bottom')).toBe('12px');
+    expect(declaration('.site-header__identity', 'padding-bottom')).toBe('8px');
   });
 
-  it('sets the masthead title in restrained interface type and scales it without touching body type', () => {
-    // 中文刊名 24px 半粗体，沿用界面字体。
-    expect(declaration(':root', '--text-masthead')).toBe('1.5rem');
+  it('sets the masthead in regular interface type at the homepage positioning size', () => {
+    // 中文刊名用普通黑体、不加粗；桌面与手机字号均与首页定位句一致。
+    expect(declaration(':root', '--text-masthead')).toBe(declaration('.home-positioning', 'font-size'));
     const title = declarationsFor('.site-name__text');
-    expect(title['font-family']).toBeUndefined();
+    expect(title['font-family']).toBe('var(--sans)');
     expect(title['font-size']).toBe('var(--text-masthead)');
-    expect(title['font-weight']).toBe('600');
-    expect(title.color).toBe('var(--ink-strong)');
+    expect(title['font-weight']).toBe('400');
+    expect(title.color).toBe('var(--ink)');
     expect(title['letter-spacing']).toBe('0');
-    // 刊名比正文更深：浅色方案更黑，深色方案更亮。
-    const darkness = (hex: string) => Number.parseInt(hex.slice(1, 3), 16);
-    expect(darkness(declaration(':root', '--ink-strong')!)).toBeLessThan(darkness(declaration(':root', '--ink')!));
-    const dark = '@media (prefers-color-scheme: dark)';
-    expect(darkness(declaration(':root', '--ink-strong', dark)!)).toBeGreaterThan(darkness(declaration(':root', '--ink', dark)!));
-    // 中等宽度刊名 23px，窄屏 22px。
-    expect(declaration(':root', '--text-masthead', '@media (max-width: 1023px)')).toBe('1.4375rem');
-    expect(declaration(':root', '--text-masthead', '@media (max-width: 680px)')).toBe('1.375rem');
+    // 刊名直接跟随共享字号 token，窄屏无需单独覆盖。
+    expect(declaration(':root', '--text-masthead', '@media (max-width: 600px)')).toBeUndefined();
     // 上边距 24 / 20 / 16。
     expect(declaration('.site-header__masthead', 'padding')).toMatch(/^24px /);
     expect(declaration('.site-header__masthead', 'padding-top', '@media (max-width: 1023px)')).toBe('20px');
@@ -1149,6 +1146,13 @@ describe('public navigation', () => {
 
   it('opens the homepage with a connected introduction before texts, research, group work and updates', () => {
     const homepage = readFileSync(path.join(process.cwd(), 'dist', 'index.html'), 'utf8');
+    // 首页与其他页面共用三档基础字号，无需按页面覆盖条目或辅助文字的字号。
+    for (const name of ['--text-item', '--text-secondary', '--text-section']) {
+      expect(rules.filter(rule => rule.selector !== ':root' && rule.declarations[name]), name).toEqual([]);
+    }
+    expect(declaration(':root', '--text-intro')).toBe('1.125rem');
+    expect(declaration(':root', '--text-body')).toBe('1rem');
+    expect(declaration(':root', '--text-meta')).toBe('.875rem');
     const main = homepage.match(/<main>([\s\S]*?)<\/main>/)![1];
     for (const gone of ['home-shell', 'home-intro', 'home-recent', 'home-archive-link', 'home-work', 'home-about', 'home-ilyenkov']) {
       expect(main, `首页不应再有 ${gone}`).not.toContain(gone);
@@ -1161,12 +1165,12 @@ describe('public navigation', () => {
     expect(homepage).toContain(`<h1 class="site-name__text">${site.name}</h1>`);
     expect(main).toContain('<p class="home-positioning"><a href="/ilyenkov/">伊里因科夫</a>的中文译文与研究资料</p>');
     // 定位句保持段落语义，共用栏目标题的字形参数，保留自己的段间留白。
-    expect(declaration('.home-positioning', 'font-size')).toBe('var(--text-home-section)');
-    expect(declaration('.home-positioning', 'font-size', '@media (max-width: 600px)')).toBe('var(--text-item)');
+    expect(declaration('.home-positioning', 'font-size')).toBe('var(--text-intro)');
+    expect(declaration('.home-positioning', 'font-size', '@media (max-width: 600px)')).toBeUndefined();
     for (const property of ['color', 'font-weight', 'letter-spacing', 'line-height']) {
       expect(declaration('.home-positioning', property)).toBe(declaration('.home-page h2', property));
     }
-    expect(declaration('.home-positioning', 'margin')).toBe('0 0 24px');
+    expect(declaration('.home-positioning', 'margin')).toBe('0 0 16px');
     expect(declaration('.home-positioning', 'padding')).toBeUndefined();
     const ordinaryHeader = readFileSync(builtRoutePath('/research'), 'utf8').match(/<header class="site-header">([\s\S]*?)<\/header>/)![1];
     expect(ordinaryHeader).toContain(`<span class="site-name__text">${site.name}</span>`);
@@ -1319,11 +1323,11 @@ describe('public navigation', () => {
     expect(main).not.toContain('entrance-card');
     const intro = main.match(/<header\b[^>]*class="page-header group-heading"[^>]*>([\s\S]*?)<\/header>/)![1];
     expect(intro).not.toContain('class="lead"');
-    // 小组名称与档案目录名、首页定位句同一字号和字形，但用正文黑色。
-    for (const property of ['font-size', 'font-weight', 'letter-spacing', 'line-height']) {
+    // 小组名称与档案目录名、首页定位句共用普通灰字样式。
+    for (const property of ['color', 'font-size', 'font-weight', 'letter-spacing', 'line-height']) {
       expect(declaration('.group-heading__title', property)).toBe(declaration('.home-positioning', property));
     }
-    expect(declaration('.group-heading__title', 'color')).toBe('var(--ink)');
+    expect(declaration('.group-heading__title', 'color')).toBe('var(--muted)');
     // 关于小组的入口归入页首，小组介绍、讨论社区与联系方式各出现一次。
     const about = main.match(/<nav class="intro-links" aria-label="关于小组">([\s\S]*?)<\/nav>/)![1];
     expect([...about.matchAll(/<a href="([^"]+)">([^<]*)<\/a>/g)].map(([, href, label]) => ({ href, label })))
@@ -1577,97 +1581,39 @@ describe('book channel', () => {
     }
   });
 
-  it('keeps edition records visible and the auxiliary version list free of jump links', async () => {
+  it('presents book form and notes without exposing internal editions', async () => {
     for (const book of await getBooks()) {
       const html = readFileSync(builtRoutePath(book.route), 'utf8');
       const main = html.match(/<main>([\s\S]*?)<\/main>/)![1];
-      const sidebar = main.match(/<aside\b[^>]*class="book-edition-index"[^>]*>([\s\S]*?)<\/aside>/)![1];
-      const current = main.match(/<dt>当前版次<\/dt>\s*<dd>([\s\S]*?)<\/dd>/)![1];
-      const list = main.match(/<ol\b[^>]*class="record-list"[^>]*>([\s\S]*?)<\/ol>/)![1];
-      const records = [...list.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((match) => match[1]);
-      const sidebarRecords = [...sidebar.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((match) => match[1]);
-      const editions = [...book.editions].reverse();
-
-      expect(main, book.id).toContain('section-layout--rail');
-      expect(main, book.id).toContain('section-layout--pinned');
-      expect(main, book.id).not.toContain('section-layout--indexed');
-      expect(main, book.id).toContain('aria-labelledby="book-edition-index-heading"');
-      expect(sidebar, book.id).toMatch(/<p\b[^>]*id="book-edition-index-heading"[^>]*>版次记录<\/p>/);
-      expect(records, book.id).toHaveLength(editions.length);
-      expect(sidebarRecords, book.id).toHaveLength(editions.length);
-      expect(sidebar, book.id).not.toMatch(/<a\b/);
-      expect(current, book.id).not.toMatch(/<a\b/);
-      expect(current, book.id).toContain(book.latestEdition.version);
-      expect(current, book.id).toContain(`datetime="${book.latestEdition.date}"`);
-
-      for (const [index, edition] of editions.entries()) {
-        const record = records[index];
-        const sidebarRecord = sidebarRecords[index];
-        expect(record, `${book.id}: ${edition.version}`).toContain(edition.version);
-        expect(record, `${book.id}: ${edition.version}`).toContain(`datetime="${edition.date}"`);
-        expect(sidebarRecord, `${book.id}: ${edition.version}`).toContain(edition.version);
-        expect(sidebarRecord, `${book.id}: ${edition.version}`).toContain(`datetime="${edition.date}"`);
-        if (edition.note) expect(record, book.id).toContain(edition.note);
-        if (edition.checksum) expect(record, book.id).toContain(edition.checksum);
+      expect(main, book.id).toContain('<dt>责任者</dt>');
+      expect(main, book.id).toContain('<dt>当前译本</dt>');
+      expect(main, book.id).toContain('排版校样');
+      expect(main, book.id).toContain('内容简介');
+      expect(main, book.id).toContain('译本说明');
+      expect(main, book.id).toContain('获取方式');
+      expect(main, book.id).toContain('本站目前不提供本书的电子版下载。');
+      expect(main, book.id).not.toContain('版次记录');
+      expect(main, book.id).not.toContain('原著初版');
+      for (const edition of book.editions) {
+        expect(main, book.id).not.toContain(edition.date);
+        if (edition.version !== book.current_form) expect(main, book.id).not.toContain(edition.version);
       }
-      for (const erratum of book.errata ?? []) expect(main, book.id).toContain(erratum);
-
-      expect(main, book.id).toContain('<dt>获取与权利</dt>');
-      if (book.rights) expect(main, book.id).toContain(book.rights);
-      if (book.download) {
-        expect(main, book.id).toContain(`href="${book.download.href}"`);
-        expect(main, book.id).toContain(book.download.label);
-      } else expect(main, book.id).toContain('本站不提供下载。');
-      expect(main, book.id).not.toMatch(/<details\b|edition-popover/);
+      expect(main.match(/<dt>当前译本<\/dt>/g), book.id).toHaveLength(1);
       expect(withoutStructuredData(html), book.id).not.toMatch(/<script\b/);
     }
   });
 
-  it('uses a small desktop-only auxiliary rail while retaining the book content width', () => {
-    const desktop = '@media (min-width: 1101px)';
-    expect(declaration('.container.book-page', 'display')).toBe('block');
-    expect(declaration('.book-page .section-layout__sidebar', 'display')).toBe('none');
-    expect(declaration('.container.book-page', 'max-width', desktop)).toBe('none');
-    expect(declaration('.container.book-page', 'display', desktop)).toBe('grid');
-    expect(declaration('.container.book-page', '--index', desktop)).toBe('160px');
-    expect(declaration('.container.book-page', '--index-gap', desktop)).toBe('56px');
-    expect(declaration('.container.book-page', 'grid-template-columns', desktop)).toBe('minmax(0, 1fr) minmax(0, var(--reading)) minmax(0, 1fr)');
-    expect(declaration('.container.book-page', 'max-width')).toBe('var(--reading)');
-    expect(declaration('.book-page .section-layout__sidebar', 'display', desktop)).toBe('block');
-    expect(declaration('.book-page .section-layout__sidebar', 'grid-column', desktop)).toBe('3');
-    expect(declaration('.section-layout--pinned .section-layout__sidebar', 'position')).toBe('sticky');
-    expect(declaration('.book-page .section-layout__content', 'grid-column', desktop)).toBe('2');
-    expect(declaration('.book-edition-index', 'font-size')).toBe('.75rem');
-    expect(rules.some((rule) => rule.selector.includes('edition-popover'))).toBe(false);
-
-    // 书目字段不画分隔线。事实表在 .book-header__body 里，不是 .book-header 的后代，
-    // 所以覆盖挂在 .book-page 上。
+  it('keeps the book details within the existing reading layout', () => {
+    const detail = pageSource('books/[id].astro');
+    expect(detail).not.toContain('book-edition-index');
+    expect(detail).not.toContain('book.latestEdition');
+    expect(detail).not.toContain('{book.original_year}');
+    expect(detail).toContain('<dt>责任者</dt>');
+    expect(detail).toContain('<dt>体裁</dt>');
+    expect(detail).toContain('<dt>原文出处</dt>');
+    expect(detail).toContain('<dt>当前译本</dt>');
     expect(declaration('.book-page .fact-list > div', 'border')).toBe('0');
     expect(declaration('.book-page .fact-list > div', 'display')).toBe('block');
-  });
-
-  it('keeps the fact list on what the book is, not on how the site maintains it', () => {
-    const detail = pageSource('books/[id].astro');
-
-    // 原著初版年份：标签必须说清是原著，而不是与版次日期混读的“年份”。
-    expect(detail).toContain('<dt>原著初版</dt>');
-    expect(detail).toContain('{book.original_year}');
-    expect(detail).not.toContain('<dt>年份</dt>');
-
-    // 体裁取原作品的体裁，与列表页一致。
-    expect(detail).toContain('<dt>体裁</dt>');
-    expect(detail).not.toContain('<dt>类型</dt>');
-
-    // category 是本站维护该记录的内容类别，继续用于列表分组，但不再作为事实表字段展示。
-    expect(detail).not.toContain('BOOK_CATEGORY_LABELS');
-    expect(detail).not.toContain('book.category');
-    // 数据层不动：列表分组仍按 category，卡片仍以 work_type 为主、category 仅作缺省。
-    expect(pageSource('books/index.astro')).toContain("group.category === 'translation'");
-    expect(componentSource('BookCard')).toContain('book.work_type ?? BOOK_CATEGORY_LABELS[book.category]');
-
-    // 事实表只保留这本书的公开身份。
-    const factKeys = [...detail.matchAll(/<dt>(.*?)<\/dt>/g)].map((match) => match[1]);
-    expect(factKeys).toEqual(['作者', '原著初版', '体裁', '原文出处', '当前版次', '获取与权利']);
   });
 
   it('keeps cover and identity above the introduction and stacks them on narrow screens', () => {
@@ -1690,7 +1636,8 @@ describe('book channel', () => {
 
     // 窄屏：字段之间靠间距分组
     expect(declaration('.book-header__cover-link', 'width', '@media (max-width: 600px)')).toBe('min(100%, 420px)');
-    expect(declaration('.book-page .fact-list > div + div', 'margin-top', '@media (max-width: 600px)')).toBe('28px');
+    expect(declaration('.book-page .fact-list > div + div', 'margin-top')).toBe('16px');
+    expect(declaration('.book-page .fact-list > div + div', 'margin-top', '@media (max-width: 600px)')).toBeUndefined();
   });
 });
 
@@ -1704,7 +1651,8 @@ describe('centered reader-facing section layouts', () => {
       expect(declaration(selector, 'width')).toBe('min(calc(100% - 40px), var(--reading))');
     }
     expect(declaration('.book-page .book-introduction', 'margin')).toBe('0 auto');
-    expect(declaration('.book-editions', 'margin')).toBe('0 auto');
+    expect(declaration('.book-page .book-reading-section', 'margin')).toBe('0 auto var(--space-section)');
+    expect(declaration('.book-page .book-reading-section:last-child', 'margin-bottom')).toBe('0');
   });
 
   it('keeps editorial process explanations out of public introductions', () => {
@@ -1729,15 +1677,20 @@ describe('compact directory introductions', () => {
       expect(source, route).toMatch(/modifier="[^"]*\bcompact-intro\b[^"]*"/);
     }
     expect(declaration('.compact-intro .section-layout__intro', 'margin-bottom')).toBe('24px');
-    expect(declaration('.section-layout__intro', 'margin-bottom')).toBe('44px');
+    expect(declaration('.section-layout__intro', 'margin-bottom')).toBe('32px');
   });
 
-  it('identifies the books directory with a screen-reader title and no visible page header', () => {
+  it('introduces the books directory before the shelf in the homepage positioning style', () => {
     const html = readFileSync(builtRoutePath('/books'), 'utf8');
     expect(html).toMatch(/<h1\b[^>]*class="visually-hidden"[^>]*>书籍<\/h1>/);
     expect(html).not.toContain('section-layout__intro');
     expect(pageSource('books/index.astro')).not.toContain('class="lead"');
     expect(html).toContain('books-shelf');
+    expect(html).toContain('<p class="books-positioning">伊里因科夫著作与相关研究的中文译本</p>');
+    expect(html.indexOf('class="books-positioning"')).toBeLessThan(html.indexOf('class="books-shelf"'));
+    expect(declarationsFor('.books-positioning')).toEqual(declarationsFor('.home-positioning'));
+    expect(declarationsFor('.books-positioning', '@media (max-width: 600px)'))
+      .toEqual(declarationsFor('.home-positioning', '@media (max-width: 600px)'));
   });
 
   it('shows the archive directory name in the home positioning style with its count to the right', () => {
@@ -1760,15 +1713,34 @@ describe('compact directory introductions', () => {
 });
 
 
-describe('compact interface typography experiment', () => {
+describe('shared interface typography', () => {
   it('preserves article heading sizes and separates content titles from directory labels', () => {
+    for (const selector of [
+      '.home-positioning', '.books-positioning', '.home-page h2', '.archive-heading__title',
+      '.group-heading__title', '.group-issues > h2', '.page-title', '.research-series > h2',
+      '.ilyenkov-entrances__label', '.life-stage__content .record__title',
+      '.timeline-section > h2', '.works-catalog-section > h2', '.activity-section > h2',
+      '.book-category > h2', '.book-collection > h3', '.section-index .prose > h2', '.book-page .prose > h2',
+    ]) {
+      expect(declaration(selector, 'font-size'), selector).toBe('var(--text-intro)');
+      expect(declaration(selector, 'font-weight'), selector).toBe('400');
+      expect(declaration(selector, 'color'), selector).toBe('var(--muted)');
+      expect(declaration(selector, 'font-size', '@media (max-width: 600px)'), selector).toBeUndefined();
+    }
+    expect(declaration('.lead', 'font-size')).toBe('var(--text-body)');
+    expect(declaration('.lead', 'font-weight')).toBe('400');
+    expect(declaration('.lead', 'color')).toBe('var(--muted)');
+    expect(declaration('.prose h2', 'font-size')).toBe('var(--text-section)');
+    expect(declaration('.prose h2', 'font-weight')).toBe('600');
     const reading = declarationsFor('.reading-page');
     expect(reading['--text-page']).toBe('1.75rem');
     expect(reading['--text-page-mobile']).toBe('1.625rem');
     expect(reading['--text-section']).toBeUndefined();
     expect(reading['--text-item']).toBeUndefined();
     expect(declaration('.book-header__title h1', 'font-size')).toBe('var(--text-content-title)');
-    expect(declaration('.entity-detail .page-title', 'font-size')).toBe('var(--text-content-title)');
+    expect(declaration('.research-profile .page-title', 'font-size')).toBe('var(--text-person-name)');
+    expect(declaration('.research-profile .page-title', 'color')).toBe('var(--ink)');
+    expect(declaration('.research-profile .page-title', 'font-weight')).toBe('400');
     expect(declaration(':root', '--text-content-title', '@media (max-width: 600px)')).toBe('1.625rem');
   });
 });
@@ -1776,19 +1748,36 @@ describe('compact interface typography experiment', () => {
 
 describe('directory spacing', () => {
   it('uses the section tier for group records and keeps directory headings close to entries', () => {
-    expect(declaration('.group-issues > h2', 'font-size')).toBe('var(--text-section)');
+    expect(declaration('.group-issues > h2', 'font-size')).toBe('var(--text-intro)');
     expect(declaration('.group-issues > h2', 'margin')).toBe('0 0 16px');
-    expect(declaration('.group-index .section-layout__intro', 'margin-bottom')).toBe('40px');
+    expect(declaration('.group-index .section-layout__intro', 'margin-bottom')).toBe('32px');
     expect(declaration('.books-shelf .book-category > h2', 'margin-bottom')).toBe('16px');
-    expect(declaration('.record-list', 'gap')).toBe('32px');
+    expect(declaration('.record-list', 'gap')).toBe('24px');
+    expect(declaration('.research-hub .record-list', 'gap')).toBe('32px');
+    // 由字段自身承担间距，通用段落重置不能再盖掉题名与摘要的留白。
+    expect(hasRule('.record-list p')).toBe(false);
+    expect(declaration('.record__meta', 'margin')).toBe('0');
+    expect(declaration('.record__title', 'margin')).toBe('4px 0 0');
+    expect(declaration('.record__original', 'margin-top')).toBe('4px');
+    expect(declaration('.record__summary', 'margin-top')).toBe('8px');
+    expect(declaration('.research-series > h2', 'margin')).toBe('0 0 16px');
   });
-  it('gives the research hub one section interval without changing entity detail spacing', () => {
+  it('shares a responsive section interval and splits it around separators without doubling it', () => {
     const selector = '.research-hub .research-series + .research-series';
-    expect(declaration(selector, 'margin-top')).toBe('56px');
+    expect(declaration(':root', '--space-section')).toBe('48px');
+    expect(declaration(':root', '--space-section', '@media (max-width: 600px)')).toBe('32px');
+    expect(declaration(selector, 'margin-top')).toBe('var(--space-section)');
     expect(declaration(selector, 'padding-top')).toBe('0');
     expect(declaration(selector, 'border-top')).toBe('0');
-    expect(declaration('.research-series + .research-series', 'margin-top')).toBe('60px');
-    expect(declaration('.research-series + .research-series', 'padding-top')).toBe('60px');
+    for (const separated of ['.research-series + .research-series', '.activity-section + .activity-section']) {
+      expect(declaration(separated, 'margin-top')).toBe('calc(var(--space-section) / 2)');
+      expect(declaration(separated, 'padding-top')).toBe('calc(var(--space-section) / 2)');
+    }
+    expect(declaration('.site-footer', 'margin-top')).toBe('var(--space-section)');
+    expect(declaration('.container', 'padding')).toBe('var(--section-top) 0 0');
+    expect(declaration('.home-page', 'margin')).toBe('0 auto');
+    expect(declaration('main', 'min-height')).toBeUndefined();
+    expect(declaration('main', 'flex')).toBe('1');
     expect(pageSource('research.astro')).toMatch(/modifier="[^"]*\bresearch-hub\b[^"]*"/);
     expect(pageSource('group/index.astro')).toMatch(/modifier="[^"]*\bgroup-index\b[^"]*"/);
   });
@@ -1797,8 +1786,8 @@ describe('directory spacing', () => {
     // 首页定位句、六个栏目首页、伊里因科夫与研究下的二级页面及页脚三页，第一行共用同一刊头间距，窄屏一起收紧。
     expect(declaration('.home-page', 'padding-top')).toBe('var(--masthead-gap)');
     expect(declaration('.section-index', '--section-top')).toBe('var(--masthead-gap)');
-    expect(declaration(':root', '--masthead-gap')).toBe('30px');
-    expect(declaration(':root', '--masthead-gap', '@media (max-width: 600px)')).toBe('21px');
+    expect(declaration(':root', '--masthead-gap')).toBe('32px');
+    expect(declaration(':root', '--masthead-gap', '@media (max-width: 600px)')).toBe('24px');
     expect(declaration('.home-page', 'padding-top', '@media (max-width: 600px)')).toBeUndefined();
     const researchers = getPublicResearchers().map((researcher) => `research/researchers/${researcher.id.replace(/^researcher-/, '')}`);
     for (const route of [
@@ -1829,11 +1818,18 @@ describe('Ilyenkov opening', () => {
     expect(text(headings[0][1]) + text(paragraph).trim()).toBe(ilyenkov.introduction[0]);
   });
 
-  it('keeps the name on one line by sizing it from its character count', () => {
+  it('shares regular name typography with researcher profiles and allows natural wrapping', () => {
     const html = main();
-    expect(html).toContain(`style="--name-length: ${[...ilyenkov.identity].length}"`);
-    expect(declaration('.ilyenkov-opening__name', 'white-space')).toBe('nowrap');
-    expect(declaration('.ilyenkov-opening__name', 'font-size')).toBe('min(var(--text-page), 100cqi / var(--name-length))');
+    expect(html).not.toContain('--name-length');
+    expect(declaration(':root', '--text-person-name')).toBe('1.25rem');
+    for (const selector of ['.ilyenkov-opening__name', '.research-profile .page-title']) {
+      expect(declaration(selector, 'white-space'), selector).toBe('normal');
+      expect(declaration(selector, 'overflow-wrap'), selector).toBe('anywhere');
+      expect(declaration(selector, 'font-size'), selector).toBe('var(--text-person-name)');
+      expect(declaration(selector, 'font-weight'), selector).toBe('400');
+      expect(declaration(selector, 'color'), selector).toBe('var(--ink)');
+    }
+    expect(rules.filter(rule => rule.media && rule.declarations['--text-person-name'])).toEqual([]);
     expect(declaration('.ilyenkov-intro', 'container-type')).toBe('inline-size');
   });
 

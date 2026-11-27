@@ -37,9 +37,9 @@ describe('archive facets', () => {
     }
   });
 
-  it('centers the desktop content on the article axis with facets in its left index rail', () => {
+  it('places desktop facets at the viewport margin while keeping the content in its own column', () => {
     const desktop = '@media (min-width: 801px)';
-    // 分类是辅助入口，采用栏目页共用的窄索引（centered-rail）；正文仍沿用相同的居中几何。
+    // 档案页展开共用的窄索引容器，侧栏沿视口左边距排列。
     expect(declaration('.centered-rail', '--index', desktop)).toBe('160px');
     expect(declaration('.centered-rail', '--index-gap', desktop)).toBe('32px');
     expect(declaration('.centered-rail', 'width', desktop))
@@ -48,6 +48,10 @@ describe('archive facets', () => {
       .toBe('minmax(0, var(--index)) minmax(0, var(--reading)) minmax(0, 1fr)');
     expect(declaration('.centered-rail', 'column-gap', desktop)).toBe('var(--index-gap)');
     expect(declaration('.centered-rail .section-layout__content', 'grid-column', desktop)).toBe('2');
+    expect(declaration('.archive-index-page', 'width', desktop)).toBe('calc(100% - 40px)');
+    expect(declaration('.archive-index-page', 'grid-template-columns', desktop))
+      .toBe('minmax(var(--index), 1fr) minmax(0, var(--reading)) minmax(0, 1fr)');
+    expect(declaration('.archive-index-page .section-layout__sidebar', 'justify-self', desktop)).toBe('start');
     for (const selector of ['.centered-rail .section-layout__aside', '.archive-index-page .archive-facets']) {
       expect(declaration(selector, 'margin-top', desktop), selector).toBe('0');
     }

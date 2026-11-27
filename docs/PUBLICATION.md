@@ -439,8 +439,8 @@ private 术语表是词条内容的唯一手工维护来源。表须为词条数
 
 ## 书籍与正式成果
 
-书籍记录必须有发布选择指定的稳定 book_id、非空书名与作者、至少一条包含非空版本号和日期的版次记录，
-以及非空译者引言。原文出处、文件校验值、公开与下载的权利说明、勘误和修订说明是可选字段，
+书籍记录必须有发布选择指定的稳定 book_id、非空书名与责任者、至少一条包含非空版本号和日期的版次记录，
+以及非空内容简介。原文出处、文件校验值、公开与下载的权利说明、勘误和修订说明是可选字段，
 应在材料已经确认且可公开时补充。字段可选不免除具体版本和渠道的权利判断。
 
 private 中存在 LaTeX 或 PDF 不构成发行。正式记录只在对应版本获准后建立；大文件可以作为项目
@@ -453,13 +453,15 @@ Release 或外部对象存储中的版本化附件，但其公开选择和维护
 获准 ID 不得重复，路径须对应上述文件名且实际文件不得越出成稿目录。books 数组可以为空。
 同步器校验所选 front matter 和非空介绍，输出 `.website-input/books.json`；public 的
 `src/lib/books.ts` 只消费生成输入，生成
-`/books/<book_id>` 页面。front matter 保存出版元数据，正文是**译者引言**——由小组撰写、用于介绍这本
+`/books/<book_id>` 页面。front matter 保存出版元数据，正文是**内容简介**——由小组撰写、用于介绍这本
 书的文字，不是书籍正文。
 
 ```yaml
 title: 中文书名
 original_title: 原文书名          # 可选
-author: 作者
+author: 责任者
+current_form: 排版校样            # 可选；页面显示的当前译本形态
+translation_note: 译本说明        # 可选；底本与校阅情况
 cover: /covers/<book_id>.png      # 可选；jpg / png / webp，放在 public/covers/
 original_source: 原文出处          # 可选；缺省则页面不显示这一行
 original_year: '1997'             # 可选，四位年份字符串；原著年份
@@ -467,7 +469,7 @@ work_type: 专著                    # 可选，自由格式；缺省时列表�
 category: translation             # 可选，缺省是 translation；另一个值是 digitization
 collection: 文集或丛书名           # 可选；写同一个名字的书在列表页聚成一组
 volume_label: 第一卷              # 可选，只在写了 collection 时才显示，自由格式
-rights: 公开、下载与印刷的权利依据 # 可选；未写则“获取与权利”只显示是否提供下载
+rights: 公开、下载与印刷的权利依据 # 可选；未写则不显示权利说明
 download:                         # 可选；缺省即页面声明不提供下载
   label: 链接文字
   href: 链接地址
@@ -484,7 +486,7 @@ errata: [勘误条目]                # 可选
 `category`、`collection` 的展示见[架构](ARCHITECTURE.md#内容组织)，组内排序见
 [网站书籍成稿](CONTENT_PIPELINE.md#网站书籍成稿)。
 
-版次记录维护同一网站书籍 ID 下的版本、日期与修订说明；页面展示原则见[架构说明](ARCHITECTURE.md)。
+版次记录保留同一网站书籍 ID 下的内部版本、日期与修订说明；页面不展示其版本标识与日期。
 
 书籍以书目记录与封面图的形式公开；成书文件与未获许可的正文不进入 `public/`，也不进入 `dist/`。
 

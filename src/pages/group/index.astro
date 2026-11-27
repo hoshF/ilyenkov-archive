@@ -19,7 +19,7 @@ const [issues, announcement] = await Promise.all([getGroupIssues(), getGroupAnno
       </summary>
       <div class="prose prose--section group-announcement__body" set:html={announcement.html} />
     </details>
-    {/* 小组名称沿用首页定位句的字号，用正文黑色：这一页介绍的就是小组本身。外文名并作一行。 */}
+    {/* 小组名称沿用首页定位句的字号、灰色与普通字重；外文名并作一行。 */}
     <header class="page-header group-heading" slot="intro">
       <h1 class="group-heading__title">{site.group.name}</h1>
       <p class="group-heading__names"><span>{site.group.originalName}</span> · <span>{site.group.englishName}</span></p>

@@ -17,6 +17,31 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(widths.content).toBeLessThanOrEqual(widths.viewport + 1);
 }
 
+test('keeps related records close, separates sections and gives the footer one responsive gap', async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ['/', '/archive/', '/research/researchers/andrey-maidansky/', '/books/molodoy-ilyenkov/', '/contact/']) {
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+      const main = await box(page.locator('main'));
+      const footer = await box(page.locator('.site-footer'));
+      expect(Math.abs(footer.y - main.y - main.height - (width > 600 ? 48 : 32)), route).toBeLessThanOrEqual(1);
+      await expectNoHorizontalOverflow(page);
+      if (route === '/archive/') {
+        const record = page.locator('.record-list > li').first();
+        const meta = await box(record.locator('.record__meta'));
+        const title = await box(record.locator('.record__title'));
+        expect(Math.abs(title.y - meta.y - meta.height - 4)).toBeLessThanOrEqual(1);
+      }
+      if (route.includes('/researchers/')) {
+        const heading = await box(page.locator('#researcher-translations-heading'));
+        const list = await box(page.locator('section[aria-labelledby="researcher-translations-heading"] > .record-list'));
+        expect(Math.abs(list.y - heading.y - heading.height - 16)).toBeLessThanOrEqual(1);
+      }
+    }
+  }
+});
+
 for (const route of [readingRoute, '/archive/']) {
   test(`keeps the desktop rail beside the content on ${route}`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
@@ -49,17 +74,26 @@ for (const route of [readingRoute, '/archive/']) {
   });
 }
 
-test('aligns archive classification with the page title on desktop', async ({ page }) => {
+test('places archive classification at the viewport left margin and level with the page title', async ({ page }) => {
   for (const route of ['/archive/', '/archive/topic/dialectics/']) {
-    for (const width of [1100, 1280]) {
+    for (const width of [801, 1024, 1100, 1280, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       const all = await box(page.locator('.archive-facets__all'));
       const title = await box(page.locator('.archive-heading__title'));
+      expect(Math.abs(all.x - 20)).toBeLessThanOrEqual(1);
       expect(Math.abs(all.y - title.y)).toBeLessThanOrEqual(1);
       const label = await box(page.locator('.archive-facets__label').first());
       expect(Math.abs(label.x - all.x)).toBeLessThanOrEqual(1);
+      const content = await box(page.locator('.section-layout__content'));
+      const rail = await box(page.locator('.section-layout__sidebar'));
+      expect(rail.x + rail.width).toBeLessThanOrEqual(content.x);
+      if (width >= 1280) {
+        const masthead = await box(page.locator('.site-header__masthead'));
+        expect(Math.abs(content.x - masthead.x)).toBeLessThanOrEqual(1);
+        expect(Math.abs(content.width - masthead.width)).toBeLessThanOrEqual(1);
+      }
       await expectNoHorizontalOverflow(page);
     }
   }
@@ -117,19 +151,26 @@ test('keeps a reading page without a directory in a centered single column', asy
   }
 });
 
-test('places the book edition rail to the right without shifting the content', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/books/dialektika-abstraktnogo-i-konkretnogo/');
-  const content = await box(page.locator('.book-page .section-layout__content'));
-  const rail = await box(page.locator('.book-page .section-layout__sidebar'));
-  expect(rail.x).toBeGreaterThan(content.x + content.width + 48);
-  const title = await box(page.locator('.book-header'));
-  expect(Math.abs(rail.y - title.y)).toBeLessThanOrEqual(1);
-  expect(Math.abs(content.x + content.width / 2 - 640)).toBeLessThanOrEqual(1);
-  await expectNoHorizontalOverflow(page);
-  await page.setViewportSize({ width: 1100, height: 900 });
-  expect(await page.locator('.book-page .section-layout__sidebar').isVisible()).toBe(false);
-  expect(await page.locator('.book-editions').isVisible()).toBe(true);
+test('aligns every book detail with the masthead across screen widths', async ({ page }) => {
+  await page.goto('/books/');
+  const routes = await page.locator('.books-shelf .record__title a').evaluateAll(links => links.map(link => link.getAttribute('href')!));
+  expect(routes.length).toBeGreaterThan(0);
+  for (const route of routes) {
+    for (const width of [320, 390, 600, 601, 1100, 1101, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route);
+      const masthead = await box(page.locator('.site-header__masthead'));
+      for (const selector of ['.book-page .section-layout__breadcrumb', '.book-header__title', '.book-header__cover-link', '.book-introduction', '.book-reading-section']) {
+        const regions = page.locator(selector);
+        for (let i = 0; i < await regions.count(); i++) {
+          const region = await box(regions.nth(i));
+          expect(Math.abs(region.x - masthead.x), `${route} ${width}: ${selector}`).toBeLessThanOrEqual(1);
+        }
+      }
+      expect(await page.locator('.book-header__cover').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+      await expectNoHorizontalOverflow(page);
+    }
+  }
 });
 
 for (const entry of [
@@ -164,6 +205,8 @@ test('places academic links in the identity header and supports the expandable r
     const resources = page.getByRole('navigation', { name: '学术资料', exact: true });
     const headerBox = await box(page.locator('.research-profile .page-header'));
     const linksBox = await box(resources);
+    const originalName = await box(page.locator('.research-profile .page-header .record__original'));
+    expect(linksBox.y - (originalName.y + originalName.height)).toBeGreaterThanOrEqual(31);
     expect(linksBox.y).toBeGreaterThan(headerBox.y);
     expect(linksBox.y + linksBox.height).toBeLessThanOrEqual(headerBox.y + headerBox.height + 1);
     const outline = page.locator('.page-outline');
@@ -174,7 +217,7 @@ test('places academic links in the identity header and supports the expandable r
     await outline.getByRole('link', { name: '本站译文', exact: true }).click();
     expect(new URL(page.url()).hash).toBe('#researcher-translations-heading');
     expect(await page.getByRole('navigation', { name: '研究专题', exact: true }).count()).toBe(0);
-    expect(await page.getByRole('navigation', { name: '当前位置', exact: true }).getByRole('link').count()).toBe(2);
+    expect(await page.getByRole('navigation', { name: '当前位置', exact: true }).count()).toBe(0);
     await resources.getByRole('link').first().focus();
     expect(await resources.getByRole('link').first().evaluate(element => element === document.activeElement)).toBe(true);
     await expectNoHorizontalOverflow(page);
