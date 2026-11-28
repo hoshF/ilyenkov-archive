@@ -19,6 +19,8 @@ interface MarkdownOptions {
   titleNotes?: string[];
   /** 单篇译文：注释显示原刊注码（数字技术 ID 或 note-label），并呈现正文未引用的注文。 */
   sourceFootnoteLabels?: boolean;
+  /** 译文的摘要与关键词标签独立于正文强调呈现。 */
+  articleLabels?: boolean;
 }
 
 /** 正文里的一节：左栏索引按它跳转。 */
@@ -377,9 +379,69 @@ function collectHeadings(headings: ArticleHeading[]) {
   };
 }
 
+/** 只处理正文顶层的明确标签，不触碰引用、列表、代码或句子里的强调。 */
+function markArticleLabels({ enabled }: { enabled: boolean }) {
+  return (tree: HastRoot): void => {
+    if (!enabled) return;
+    for (const node of tree.children) {
+      if (node.type !== 'element') continue;
+      if (node.tagName === 'h2' && node.children.length === 1
+        && node.children[0].type === 'text' && /^(摘要|关键词)[：:]?$/.test(node.children[0].value.trim())) {
+        node.properties.className = ['article-label'];
+        continue;
+      }
+      if (node.tagName !== 'p') continue;
+      const label = node.children[0];
+      if (label?.type !== 'element' || label.tagName !== 'strong' || label.children.length !== 1
+        || label.children[0].type !== 'text') continue;
+      const text = label.children[0].value.trim();
+      const standalone = node.children.length === 1;
+      if (!(standalone ? /^(摘要|关键词)[：:]?$/ : /^(摘要|关键词)[：:]$/).test(text)) continue;
+      if (standalone) {
+        node.properties.className = ['article-label'];
+        node.children = label.children;
+      } else {
+        label.tagName = 'span';
+        label.properties.className = ['article-label'];
+        if (text.startsWith('关键词')) node.properties.className = ['article-keywords'];
+      }
+    }
+
+    // 只按明确的摘要标签、行内关键词及下一节标题分组，不猜测无标记正文的边界。
+    const blocks = tree.children.filter((node): node is Element => node.type === 'element');
+    const hasClass = (node: Element, name: string) => Array.isArray(node.properties.className)
+      && node.properties.className.includes(name);
+    const abstract = blocks.findIndex((node) => hasClass(node, 'article-label')
+      && node.children.length === 1 && node.children[0].type === 'text'
+      && /^摘要[：:]?$/.test(node.children[0].value.trim()));
+    let start = abstract;
+    let end = -1;
+    if (abstract >= 0) {
+      const nextHeading = blocks.findIndex((node, index) => index > abstract && /^h[1-6]$/.test(node.tagName));
+      const boundary = nextHeading < 0 ? blocks.length : nextHeading;
+      const keywords = blocks.findIndex((node, index) => index > abstract && index < boundary
+        && hasClass(node, 'article-keywords'));
+      if (keywords >= 0) end = keywords;
+      // 无关键词时，只接纳“摘要标签 → 单段摘要 → 下一节/文末”的明确结构。
+      else if (boundary === abstract + 2 && blocks[abstract + 1].tagName === 'p') end = abstract + 1;
+    } else {
+      start = blocks.findIndex((node) => node.tagName !== 'h1');
+      if (start >= 0 && hasClass(blocks[start], 'article-keywords')) end = start;
+    }
+    if (start < 0 || end < start) return;
+    const first = tree.children.indexOf(blocks[start]);
+    const last = tree.children.indexOf(blocks[end]);
+    const prelude: Element = {
+      type: 'element', tagName: 'div', properties: { className: ['article-prelude'] },
+      children: tree.children.slice(first, last + 1).filter((node): node is ElementContent => node.type !== 'doctype'),
+    };
+    tree.children.splice(first, last - first + 1, prelude);
+  };
+}
+
 export async function renderPublicMarkdown(
   markdown: string,
-  { imageBaseUrl, imageFile, title, titleNotes = [], sourceFootnoteLabels = false }: MarkdownOptions = {},
+  { imageBaseUrl, imageFile, title, titleNotes = [], sourceFootnoteLabels = false, articleLabels = false }: MarkdownOptions = {},
 ): Promise<RenderedMarkdown> {
   const headings: ArticleHeading[] = [];
   const footnotes: SourceFootnotes = { enabled: false, labels: new Map(), definitions: [] };
@@ -411,6 +473,7 @@ export async function renderPublicMarkdown(
       // 星号注的注释条目以 data-note-label 取消列表号。
       attributes: { ...defaultSchema.attributes, li: [...(defaultSchema.attributes?.li ?? []), 'dataNoteLabel'] },
     })
+    .use(markArticleLabels, { enabled: articleLabels })
     .use(reserveLocalImageSpace, imageBaseUrl, imageFile)
     .use(rehypeStringify);
 

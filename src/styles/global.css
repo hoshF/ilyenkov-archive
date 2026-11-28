@@ -25,8 +25,8 @@
   --rail: 248px;
   /* 基础字号只保留 18 / 16 / 14px；条目与辅助文字复用正文档，章节标题复用分区档。 */
   --text-meta: .875rem; --text-body: 1rem; --text-secondary: var(--text-body); --text-item: var(--text-body);
-  --text-intro: 1.125rem; --text-section: var(--text-intro); --text-page-mobile: 1.5rem; --text-page: 1.5rem;
-  --text-content-title: 1.75rem; --text-person-name: 1.25rem;
+  --text-intro: 1.125rem; --text-section: var(--text-intro);
+  --text-content-title: 1.5rem; --text-person-name: 1.25rem;
   --space-section: 48px;
   --section-top: 60px;
   /* 刊头到页面第一行的距离：首页与六个栏目首页共用。 */
@@ -189,7 +189,12 @@ h2, h3, h4 { text-wrap: balance; line-height: 1.3; }
 
 .book-header__title { padding: 0; border: 0; }
 .book-header__title h1 {
-  max-width: 48rem; font-size: var(--text-content-title); margin: 0; font-weight: 700; line-height: 1.35;
+  max-width: 48rem; margin: 0;
+}
+/* 书名与文章题名共用一档，所有屏宽保持普通字重与正文墨色。 */
+.book-header__title h1, .document-header h1 {
+  font-size: var(--text-content-title); font-weight: 400; color: var(--ink); line-height: 1.4;
+  letter-spacing: normal; text-wrap: balance; overflow-wrap: anywhere;
 }
 
 .book-header__body {
@@ -228,14 +233,14 @@ h2, h3, h4 { text-wrap: balance; line-height: 1.3; }
 }
 
 .book-header__original {
-  max-width: 44rem; color: var(--muted); font-size: var(--text-secondary); margin: 8px 0 0; line-height: 1.55;
+  max-width: 44rem; color: var(--muted); font-size: var(--text-secondary); margin: 8px 0 0; line-height: 1.5;
 }
 
 .book-page .fact-list { font-size: var(--text-body); }
 .book-page .fact-list > div { display: block; padding: 0; border: 0; }
 .book-page .fact-list > div + div { margin-top: 16px; }
-.book-page .fact-list dt { font-size: var(--text-meta); margin-bottom: 4px; font-weight: 600; }
-.book-page .fact-list dd { min-width: 0; }
+.book-page .fact-list dt { font-size: var(--text-meta); margin-bottom: 4px; font-weight: 400; }
+.book-page .fact-list dd { min-width: 0; line-height: 1.65; }
 
 
 .container {
@@ -288,7 +293,9 @@ h2, h3, h4 { text-wrap: balance; line-height: 1.3; }
 .archive-heading__title, .ilyenkov-entrances__label, .group-heading__title,
 .group-issues > h2, .research-series > h2, .works-catalog-section > h2,
 .activity-section > h2, .timeline-section > h2, .life-stage__content .record__title,
-.book-category > h2, .book-collection > h3, .section-index .prose > h2, .book-page .prose > h2 {
+.book-category > h2, .book-collection > h3, .section-index .prose > h2, .book-page .prose > h2,
+.reading-page .prose .footnotes h2, .reading-page .source-info h2,
+.reading-page .archive-prose .article-label {
   color: var(--muted); font-size: var(--text-intro); letter-spacing: .03em;
   font-weight: 400; line-height: 1.4;
 }
@@ -629,8 +636,7 @@ h2, h3, h4 { text-wrap: balance; line-height: 1.3; }
 .activity-section__lead { color: var(--muted); font-size: var(--text-body); margin: 16px 0 24px; line-height: 1.65; }
 
 .document-header { max-width: var(--reading); text-align: left; margin: 0 auto 24px; }
-/* 题名换行时两行字数均衡，手机上末行不只剩两三个字。 */
-.document-header h1 { margin: 24px 0 0; font-size: var(--text-page); font-weight: 700; line-height: 1.3; letter-spacing: normal; text-wrap: balance; }
+.document-header h1 { margin: 16px 0 0; }
 /* 题名上的注释号缩到元信息大小，不成为页首最醒目的记号。 */
 .document-header h1 sup { font-size: .5em; line-height: 0; }
 
@@ -638,15 +644,14 @@ h2, h3, h4 { text-wrap: balance; line-height: 1.3; }
   color: var(--muted); font-size: var(--text-secondary); margin: 8px 0 0; line-height: 1.5;
 }
 
-/* 译文与小组长文共用阅读字号；正文允许合成字重，不合成斜体。 */
-.reading-page {
-  --text-page: 1.75rem; --text-page-mobile: 1.625rem;
-}
-/* 两类文章共用页头、正文字体与强调；字号和段落间距沿用通用正文。 */
+/* 译文与小组长文共用页头、正文字体与强调；正文允许合成字重，不合成斜体。 */
+.reading-page { --reading-image-gap: 32px; }
 .reading-page .document-header, .reading-page .prose {
   font-family: var(--sans); font-synthesis: weight;
 }
-.reading-page .prose em, .research-profile .prose em { font-style: normal; font-weight: 600; }
+.reading-page .prose em { font-style: normal; font-weight: 500; margin-right: 0; }
+.reading-page .prose strong { font-weight: 600; }
+.research-profile .prose em { font-style: normal; font-weight: 600; }
 
 .prose { max-width: var(--reading); margin: 0 auto; font-size: var(--text-body); line-height: 1.8; overflow-wrap: anywhere; }
 
@@ -662,10 +667,26 @@ h2, h3, h4 { text-wrap: balance; line-height: 1.3; }
 .prose h3 { font-size: var(--text-item); margin: 24px 0 12px; font-weight: 600; line-height: 1.4; }
 .prose p, .prose li { line-height: 1.8; }
 .prose p { margin: .75em 0; }
-/* 段落之间保留 12px，小节标题上疏下密；正文块首尾不再叠加段距。 */
-.reading-page .prose p { margin: .75em 0; }
-.reading-page .prose h2 { margin: 32px 0 16px; }
-.reading-page .prose h3 { margin: 24px 0 12px; }
+/* 连续阅读的普通段距为 20px；章节用段前留白建立层级，正文块首尾不叠加段距。 */
+.reading-page .prose p { margin: 1.25em 0; }
+.reading-page .prose li p { margin: 1em 0; }
+.reading-page .prose h2 { margin: var(--space-section) 0 16px; font-weight: 400; line-height: 1.5; }
+.reading-page .prose h3 { margin: 32px 0 12px; font-weight: 400; line-height: 1.5; }
+.reading-page .prose h2 + h3 { margin-top: 16px; }
+.reading-page .prose h2 + p, .reading-page .prose h3 + p,
+.reading-page .prose h2 + ul, .reading-page .prose h2 + ol,
+.reading-page .prose h3 + ul, .reading-page .prose h3 + ol { margin-top: 0; }
+.reading-page .prose ul, .reading-page .prose ol { padding-left: 1.5em; }
+.reading-page .prose .footnotes ul, .reading-page .prose .footnotes ol { padding-left: 2.5em; }
+.archive-prose > p.article-label { margin: 32px 0 16px; }
+.archive-prose .article-prelude { margin-bottom: 32px; }
+.archive-prose .article-prelude p { line-height: 1.65; margin: 1em 0; }
+.archive-prose .article-prelude > :first-child { margin-top: 0; }
+.archive-prose .article-prelude > :last-child { margin-bottom: 0; }
+.archive-prose .article-prelude > .article-label { margin-bottom: 16px; }
+.reading-page .archive-prose .article-keywords .article-label {
+  font-size: var(--text-body); letter-spacing: normal; line-height: inherit;
+}
 .prose > :first-child, .reading-page .prose > :first-child { margin-top: 0; }
 .prose > :last-child, .reading-page .prose > :last-child { margin-bottom: 0; }
 
@@ -678,7 +699,8 @@ h2, h3, h4 { text-wrap: balance; line-height: 1.3; }
 .prose blockquote {
   color: inherit; margin: 1.5em 0; padding: 0 0 0 1.1em; border: 0; border-left: 2px solid var(--line-strong);
 }
-.prose blockquote p, .reading-page .prose blockquote p { margin: .6em 0; }
+.prose blockquote p { margin: .6em 0; }
+.reading-page .prose blockquote p { margin: .75em 0; }
 /* 高度按 width/height 属性的比例推出，图片下载前已占好位置。未知尺寸的外部图片
    取 width 属性或文件宽度，过高时由 max-height 截住，object-fit 保持比例居中。 */
 .prose img {
@@ -698,6 +720,10 @@ h2, h3, h4 { text-wrap: balance; line-height: 1.3; }
   margin-top: .65rem; line-height: 1.6;
 }
 .prose figure.prose-figure--portrait figcaption { max-width: min(24rem, 80%); margin-inline: auto; }
+/* 带图注与不带图注的独立图片使用相同的区域留白，图片自身不再叠加外边距。 */
+.reading-page .prose figure, .reading-page .prose p:has(> :where(img:only-child)) { margin: var(--reading-image-gap) 0; }
+.reading-page .prose img { margin: 0 auto; }
+.reading-page .prose figcaption { margin-top: 8px; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
 .prose table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; }
 .prose th, .prose td {
@@ -733,11 +759,15 @@ h2, h3, h4 { text-wrap: balance; line-height: 1.3; }
   content: ""; position: absolute; top: .2em; bottom: .2em; left: -2.5rem; width: 2px; background: var(--accent);
 }
 
-.source-info { margin-top: var(--space-section); }
-.reading-page .source-info { font-family: var(--sans); font-size: var(--text-secondary); }
-.reading-page .source-info h2 { margin-top: 0; font-size: var(--text-item); }
-.source-info hr { margin-bottom: 1.5rem; }
-.source-info h2 { margin-top: 0; }
+.source-info {
+  border-top: 1px solid var(--line);
+  margin-top: calc(var(--space-section) / 2); padding-top: calc(var(--space-section) / 2);
+}
+.reading-page .source-info {
+  font-family: var(--sans); font-size: var(--text-meta); color: var(--muted); line-height: 1.65;
+}
+.reading-page .source-info p { line-height: inherit; margin: 1em 0; }
+.reading-page .source-info h2 { margin-top: 0; }
 
 .fact-list { margin: 0; }
 .fact-list > div {
@@ -785,7 +815,8 @@ h2, h3, h4 { text-wrap: balance; line-height: 1.3; }
 }
 
 @media (max-width: 600px) {
-  :root { --section-top: 2.25rem; --masthead-gap: 24px; --space-section: 32px; --text-content-title: 1.625rem; }
+  :root { --section-top: 2.25rem; --masthead-gap: 24px; --space-section: 32px; }
+  .reading-page { --reading-image-gap: 24px; }
   .section-layout { grid-template-columns: 1fr; gap: 40px; }
   .section-layout--indexed { display: block; }
   .section-layout--indexed .section-layout__sidebar { display: contents; }
@@ -806,7 +837,6 @@ h2, h3, h4 { text-wrap: balance; line-height: 1.3; }
      出口留在篇末的返回链接与上下篇。 */
   .reading-page .site-header { display: none; }
   .reading-page .section-layout--reading { width: min(calc(100% - 40px), var(--content)); }
-  .document-header h1 { font-size: var(--text-page-mobile); margin-top: 16px; }
   .site-header__masthead, .container, .home-page { width: min(calc(100% - 1.5rem), var(--content)); }
   /* 导航始终另起一行，保持窄屏排列稳定。 */
   .site-header__masthead { align-items: flex-start; padding: 16px 0 0; }
@@ -822,7 +852,6 @@ h2, h3, h4 { text-wrap: balance; line-height: 1.3; }
   .document-nav__next { text-align: left; margin-left: 0; }
   .container.book-page { --section-top: 24px; width: min(calc(100% - 1.5rem), var(--reading)); }
   .book-header__title { border-bottom: 0; padding-bottom: 0; }
-  .book-header__title h1 { font-size: var(--text-content-title); }
   .book-header__body, .book-header__body--without-cover {
     grid-template-columns: 1fr; max-width: none; padding-top: 24px;
   }

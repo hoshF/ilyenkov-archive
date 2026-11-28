@@ -77,7 +77,6 @@ const toc = readingToc(document.headings, document.html, {
     <article data-pagefind-body aria-labelledby="document-title">
       <div class="prose archive-prose" set:html={document.html} />
       <section class="prose source-info" aria-labelledby="source-info-heading">
-        <hr />
         <h2 id="source-info-heading">原文信息</h2>
         <p>版本：{document.sourceEdition}</p>
         {document.sourceUrl && <p>原文：<a href={document.sourceUrl}>{sourceLabel}</a></p>}

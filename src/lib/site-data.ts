@@ -133,6 +133,7 @@ async function loadArticles(): Promise<ReadableDocument[]> {
       title: metadata.title_zh,
       titleNotes: metadata.title_notes,
       sourceFootnoteLabels: true,
+      articleLabels: true,
     }).catch((error: Error) => {
       throw new Error(`${id}: ${error.message}`);
     });

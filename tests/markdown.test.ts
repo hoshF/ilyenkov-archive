@@ -318,7 +318,7 @@ describe('Markdown safety and semantics', () => {
     expect(html).not.toContain('标题文字');
   });
 
-  it('indexes standalone bold abstract labels without changing their presentation', async () => {
+  it('indexes abstract labels and separates article labels from content emphasis', async () => {
     const { html, headings } = await renderPublicMarkdown(`
 **摘要**
 
@@ -328,19 +328,31 @@ describe('Markdown safety and semantics', () => {
 
 **摘要**与其他文字。
 
+**关键词：**概念；**重要术语**。
+
+> **关键词：**引用中的标签。
+
 ## 引言
 
 正文。
 
 ## 摘要
-`);
+`, { articleLabels: true });
     expect(headings).toEqual([
       { id: '摘要', text: '摘要' },
       { id: '引言', text: '引言' },
       { id: '摘要-2', text: '摘要' },
     ]);
-    expect(html).toContain('<p id="摘要"><strong>摘要</strong></p>');
-    expect(html).toContain('<h2 id="摘要-2">摘要</h2>');
+    expect(html).toContain('<p id="摘要" class="article-label">摘要</p>');
+    expect(html).toContain('<h2 id="摘要-2" class="article-label">摘要</h2>');
+    expect(html).toContain('<span class="article-label">关键词：</span>概念；<strong>重要术语</strong>。');
+    expect(html).toContain('<strong>摘要</strong>与其他文字。');
+    expect(html).toContain('<strong>关键词：</strong>引用中的标签。');
+    // 导读以关键词结束，引用和正文继续留在区域之外，原有目录锚点不变。
+    expect(html).toContain('<div class="article-prelude">');
+    expect(html).toContain('<p class="article-keywords">');
+    expect(html.indexOf('</div>')).toBeLessThan(html.indexOf('<blockquote>'));
+    expect(html.indexOf('</div>')).toBeLessThan(html.indexOf('<h2 id="引言">'));
   });
 
   it('anchors each section of the article on its own heading', async () => {

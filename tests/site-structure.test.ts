@@ -328,12 +328,12 @@ describe('website-approved data adapter', () => {
     expect(scale['--text-intro']).toBe('1.125rem');
     expect(rules.filter(rule => rule.media && rule.declarations['--text-intro'])).toEqual([]);
     expect(scale['--text-section']).toBe('var(--text-intro)');
-    expect(scale['--text-page']).toBe('1.5rem');
+    expect(scale['--text-content-title']).toBe('1.5rem');
     expect(scale['--text-display']).toBeUndefined();
 
     expect(declaration('.breadcrumbs', 'font-size')).toBe('var(--text-meta)');
     expect(declaration('.page-title', 'font-size')).toBe('var(--text-intro)');
-    expect(declaration('.document-header h1', 'font-size')).toBe('var(--text-page)');
+    expect(declaration('.document-header h1', 'font-size')).toBe('var(--text-content-title)');
     expect(declaration('.prose', 'font-size')).toBe('var(--text-body)');
 
     // 字号只从 token 取；:root 的 16px 是这套 rem 的基准。
@@ -576,18 +576,16 @@ describe('website-approved data adapter', () => {
     expect(mark.left).toBe('-2em');
   });
 
-  it('tightens article paragraph and heading spacing without changing the reading line', () => {
+  it('separates reading paragraphs and chapters without changing the reading line', () => {
     const em = (value: string) => value.split(/\s+/).map((part) => Number.parseFloat(part));
-    // 文章正文：字号与行高不变，段距收紧但仍小于一行，换段可辨。
+    // 文章正文：字号与行高不变，普通段距为 20px，小于行高。
     expect(declarationsFor('.reading-page .prose').font).toBeUndefined();
     expect(declaration('.reading-page .prose p', 'line-height')).toBeUndefined();
     const [paragraphGap] = em(declaration('.reading-page .prose p', 'margin')!);
-    expect(paragraphGap).toBeLessThan(1);
-    expect(paragraphGap).toBeGreaterThanOrEqual(.6);
-    // 小节标题离上文远、离下文近：上距是下距的两倍。
-    const [above, , below] = em(declaration('.reading-page .prose h2', 'margin')!);
-    expect(above).toBe(32);
-    expect(below).toBe(16);
+    expect(paragraphGap).toBe(1.25);
+    // 小节标题离上文远、离下文近。
+    expect(declaration('.reading-page .prose h2', 'margin')).toBe('var(--space-section) 0 16px');
+    expect(declaration('.reading-page .prose h2 + h3', 'margin-top')).toBe('16px');
     // 题名换行均衡；注释条目之间有间隔，条内段落不再叠加段距。
     expect(declaration('.document-header h1', 'text-wrap')).toBe('balance');
     expect(declaration('.reading-page .prose .footnotes li + li', 'margin-top')).toBeDefined();
@@ -1732,16 +1730,27 @@ describe('shared interface typography', () => {
     expect(declaration('.lead', 'color')).toBe('var(--muted)');
     expect(declaration('.prose h2', 'font-size')).toBe('var(--text-section)');
     expect(declaration('.prose h2', 'font-weight')).toBe('600');
-    const reading = declarationsFor('.reading-page');
-    expect(reading['--text-page']).toBe('1.75rem');
-    expect(reading['--text-page-mobile']).toBe('1.625rem');
-    expect(reading['--text-section']).toBeUndefined();
-    expect(reading['--text-item']).toBeUndefined();
-    expect(declaration('.book-header__title h1', 'font-size')).toBe('var(--text-content-title)');
+    // 详情题名共用一档，章节标题仍与界面分区分别控制。
+    for (const selector of ['.book-header__title h1', '.document-header h1']) {
+      expect(declaration(selector, 'font-size')).toBe('var(--text-content-title)');
+      expect(declaration(selector, 'font-weight')).toBe('400');
+      expect(declaration(selector, 'color')).toBe('var(--ink)');
+      expect(declaration(selector, 'line-height')).toBe('1.4');
+    }
+    expect(declaration('.reading-page .prose h2', 'font-weight')).toBe('400');
+    expect(declaration('.reading-page .prose h3', 'font-weight')).toBe('400');
+    for (const selector of ['.reading-page .prose .footnotes h2', '.reading-page .source-info h2']) {
+      expect(declaration(selector, 'font-size')).toBe('var(--text-intro)');
+      expect(declaration(selector, 'font-weight')).toBe('400');
+      expect(declaration(selector, 'color')).toBe('var(--muted)');
+    }
+    expect(declaration('.book-page .fact-list dt', 'font-weight')).toBe('400');
+    expect(declaration('.reading-page .source-info', 'font-size')).toBe('var(--text-meta)');
+    expect(declaration('.reading-page .source-info', 'color')).toBe('var(--muted)');
     expect(declaration('.research-profile .page-title', 'font-size')).toBe('var(--text-person-name)');
     expect(declaration('.research-profile .page-title', 'color')).toBe('var(--ink)');
     expect(declaration('.research-profile .page-title', 'font-weight')).toBe('400');
-    expect(declaration(':root', '--text-content-title', '@media (max-width: 600px)')).toBe('1.625rem');
+    expect(rules.filter(rule => rule.media && rule.declarations['--text-content-title'])).toEqual([]);
   });
 });
 
