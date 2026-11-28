@@ -53,7 +53,7 @@ const formatLabels = { in_person: '现场会议', online: '线上会议', hybrid
     <PageOutline label="浏览网络与研讨会" items={outline} />
     {introduction && <section class="research-series" aria-labelledby="ifi-intro-heading">
       <h2 id="ifi-intro-heading">简介</h2>
-      <div class="prose prose--section" set:html={introduction.html} />
+      <div class="prose prose--section research-introduction" set:html={introduction.html} />
     </section>}
 
     {network.editorial && <p class="research-meetings__note">{network.editorial.symposiumsLead}</p>}

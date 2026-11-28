@@ -61,7 +61,7 @@ describe('Readings public series detail and research entry', () => {
     expect([...main.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(([, content]) => textContent(content)))
       .toEqual(['简介', ...[...new Set(getPublicReadings().map((record) => Math.floor(Number(record.period.start.slice(0, 4)) / 10) * 10))].map((decade) => `${decade} 年代`)]);
     const intro = sectionById(main, 'readings-intro-heading');
-    const prose = intro.match(/<div class="prose prose--section">([\s\S]*?)<\/div>/)![1];
+    const prose = intro.match(/<div\b[^>]*class="[^"]*\bprose--section\b[^"]*"[^>]*>([\s\S]*?)<\/div>/)![1];
     const paragraphs = [...prose.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(([, content]) => textContent(content));
     expect(series.editorial).toBeDefined();
     const expected = await Promise.all(series.editorial!.introduction.map(async (paragraph) => (

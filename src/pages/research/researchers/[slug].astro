@@ -45,7 +45,7 @@ const translations = articles.filter((document) => document.authorIds.includes(r
     <PageOutline label="浏览简介与本站译文" items={outline} />
     {introduction && <section class="research-series" aria-labelledby="researcher-intro-heading">
       <h2 id="researcher-intro-heading">简介</h2>
-      <div class="prose prose--section" set:html={introduction.html} />
+      <div class="prose prose--section research-introduction" set:html={introduction.html} />
     </section>}
 
     <section class="research-series" aria-labelledby="researcher-translations-heading">

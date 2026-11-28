@@ -45,7 +45,7 @@ const resourceLabels: Record<PublicReadingsSeries['resources'][number]['kind'], 
     <PageOutline label="浏览简介与历届会议" items={outline} />
     {introduction && <section class="research-series" aria-labelledby="readings-intro-heading">
       <h2 id="readings-intro-heading">简介</h2>
-      <div class="prose prose--section" set:html={introduction.html} />
+      <div class="prose prose--section research-introduction" set:html={introduction.html} />
     </section>}
 
     {decades.map(([decade, records]) => (
