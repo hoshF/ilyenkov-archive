@@ -92,7 +92,8 @@ describe('video section and episode 001', () => {
     expect(main).toContain('class="video-entrances"');
     expect(main).not.toContain('class="page-outline"');
     expect(main).toContain('href="https://www.bilibili.com/video/BV1GwC5znEwb/"');
-    expect(text).toContain('BV1GwC5znEwb');
+    expect(text).toContain('前往哔哩哔哩');
+    expect(text).not.toContain('BV1GwC5znEwb');
 
     // 公开页面不暴露内部制作编号、封面方案名、帧数、技术参数、音乐截取区间与时间轴偏移
     for (const forbidden of [

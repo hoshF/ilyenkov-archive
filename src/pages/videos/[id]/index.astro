@@ -63,8 +63,7 @@ const publicDuration = video.displayDuration ?? video.duration;
           <span class="video-entrances__label">B 站观看</span>
           {video.bilibili.url ? (
             <a class="video-entrances__action" href={video.bilibili.url}>
-              前往哔哩哔哩观看{video.bilibili.bvid ? `（${video.bilibili.bvid}）` : ''}
-              <span aria-hidden="true">{'\u202f↗'}</span>
+              前往哔哩哔哩<span aria-hidden="true">{'\u202f↗'}</span>
             </a>
           ) : (
             <span class="video-entrances__pending">{video.bilibili.status}</span>
