@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SectionLayout from '../../../components/SectionLayout.astro';
+import { getVideos, type VideoEpisode } from '../../../lib/videos';
+import { videoNode } from '../../../lib/structured-data';
+
+export async function getStaticPaths() {
+  const videos = await getVideos();
+  return videos.map((video) => ({ params: { id: video.id }, props: { video } }));
+}
+
+interface Props {
+  video: VideoEpisode;
+}
+
+const { video } = Astro.props;
+const publicDuration = video.displayDuration ?? video.duration;
+---
+
+<BaseLayout
+  title={video.title}
+  description={`第 ${video.episode} 期视频《${video.title}》：内容介绍、章节目录、完整文稿、参考文献与素材出处。`}
+  jsonLd={videoNode(Astro.url, video)}
+>
+  <SectionLayout modifier="section-index video-page">
+    <Breadcrumbs slot="breadcrumb" items={[
+      { label: '视频', href: '/videos/' },
+      { label: video.title },
+    ]} />
+
+    <article>
+      <header class="video-header">
+        <p class="record__meta">
+          第 {video.episode} 期 · {video.credits} · {publicDuration} · {video.published
+            ? <time datetime={video.published}>{video.published}</time>
+            : video.status}
+        </p>
+        <h1>{video.title}</h1>
+      </header>
+
+      <div class="video-cover">
+        <a href="#video-cover" class="video-cover__link" aria-label={`查看《${video.title}》封面大图`}>
+          <img
+            class="video-cover__image"
+            src={video.cover.src}
+            alt={video.cover.alt}
+            width={video.cover.width}
+            height={video.cover.height}
+          />
+        </a>
+        <a href="#" id="video-cover" class="cover-lightbox" aria-label="关闭大图">
+          <img src={video.cover.src} alt={video.cover.alt} />
+        </a>
+      </div>
+
+      <div class="prose prose--section video-summary">
+        <p>{video.summary}</p>
+      </div>
+
+      <nav class="video-entrances" aria-label="视频访问与配套资料">
+        <div class="video-entrances__item">
+          <span class="video-entrances__label">B 站观看</span>
+          {video.bilibili.url ? (
+            <a class="video-entrances__action" href={video.bilibili.url}>
+              前往哔哩哔哩观看{video.bilibili.bvid ? `（${video.bilibili.bvid}）` : ''}
+              <span aria-hidden="true">{'\u202f↗'}</span>
+            </a>
+          ) : (
+            <span class="video-entrances__pending">{video.bilibili.status}</span>
+          )}
+          <span class="video-entrances__desc">
+            {video.bilibili.url ? '在哔哩哔哩观看本期视频' : video.bilibili.note}
+          </span>
+        </div>
+
+        <div class="video-entrances__item">
+          <span class="video-entrances__label">完整文稿</span>
+          <a class="video-entrances__action" href={video.scriptRoute}>阅读完整文稿</a>
+          <span class="video-entrances__desc">保留正式文稿原文，按章节排版并支持目录跳转。</span>
+        </div>
+
+        <div class="video-entrances__item">
+          <span class="video-entrances__label">资料出处</span>
+          <a class="video-entrances__action" href={video.sourcesRoute}>参考文献与素材出处</a>
+          <span class="video-entrances__desc">含全集与译文关联、引用页码、历史图像及音乐署名。</span>
+        </div>
+      </nav>
+
+      <section class="prose prose--section video-section" aria-labelledby="chapters-heading">
+        <h2 id="chapters-heading">章节目录</h2>
+        <p class="video-section__note">{video.timeline.note}</p>
+        <ol class="video-chapters">
+          {video.timeline.intro && (
+            <li class="video-chapters__item video-chapters__item--segment">
+              <span class="video-chapters__time">{video.timeline.intro.timestamp}</span>
+              <span class="video-chapters__title">{video.timeline.intro.title}</span>
+            </li>
+          )}
+          {video.chaptersWithAnchors.map((chapter) => (
+            <li class="video-chapters__item">
+              <span class="video-chapters__time">{chapter.timestamp}</span>
+              <a class="video-chapters__title" href={`${video.scriptRoute}#${encodeURIComponent(chapter.headingId)}`}>{chapter.title}</a>
+            </li>
+          ))}
+          {video.timeline.outro && (
+            <li class="video-chapters__item video-chapters__item--segment">
+              <span class="video-chapters__time">{video.timeline.outro.timestamp}</span>
+              <span class="video-chapters__title">{video.timeline.outro.title}</span>
+            </li>
+          )}
+        </ol>
+      </section>
+
+      <section class="prose prose--section video-section" aria-labelledby="production-heading">
+        <h2 id="production-heading">制作与音乐</h2>
+        <dl class="fact-list">
+          <div><dt>出品与制作</dt><dd>{video.production.producer}</dd></div>
+          <div><dt>旁白</dt><dd>{video.production.narration}</dd></div>
+          {video.production.music.map((track) => (
+            <div>
+              <dt>{track.role}</dt>
+              <dd>{track.credit}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="video-section__note">
+          详细参考文献、历史图像出处及待核说明见<a href={video.sourcesRoute}>参考文献与素材出处</a>。
+        </p>
+      </section>
+    </article>
+
+    <nav class="document-nav" aria-label="视频导航">
+      <p class="document-nav__back"><a href="/videos/">« 返回视频列表</a></p>
+      <div class="document-nav__siblings">
+        <span class="document-nav__prev"><a href={video.scriptRoute}>阅读完整文稿 »</a></span>
+        <span class="document-nav__next"><a href={video.sourcesRoute}>参考文献与素材出处 »</a></span>
+      </div>
+    </nav>
+  </SectionLayout>
+</BaseLayout>

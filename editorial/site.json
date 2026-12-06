@@ -15,6 +15,10 @@
       "href": "/books/"
     },
     {
+      "label": "视频",
+      "href": "/videos/"
+    },
+    {
       "label": "术语库",
       "href": "/glossary/"
     },

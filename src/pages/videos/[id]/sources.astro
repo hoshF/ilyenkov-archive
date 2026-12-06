@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SectionLayout from '../../../components/SectionLayout.astro';
+import PageOutline from '../../../components/PageOutline.astro';
+import { getVideos, type VideoEpisode } from '../../../lib/videos';
+
+export async function getStaticPaths() {
+  const videos = await getVideos();
+  return videos.map((video) => ({ params: { id: video.id }, props: { video } }));
+}
+
+interface Props {
+  video: VideoEpisode;
+}
+
+const { video } = Astro.props;
+const outlineItems = [
+  { href: '#references-heading', label: '参考文献' },
+  { href: '#further-reading-heading', label: '延伸阅读' },
+  { href: '#visual-assets-heading', label: '历史图像与文献素材' },
+  { href: '#music-heading', label: '音乐' },
+];
+---
+
+<BaseLayout
+  title={`${video.title}（参考文献与素材出处）`}
+  description={`第 ${video.episode} 期视频《${video.title}》的参考文献、延伸阅读、历史图像与文献素材出处及音乐署名。`}
+>
+  <SectionLayout modifier="section-index video-page">
+    <Breadcrumbs slot="breadcrumb" items={[
+      { label: '视频', href: '/videos/' },
+      { label: video.title, href: video.route },
+      { label: '参考文献与素材出处' },
+    ]} />
+
+    <header class="video-header">
+      <p class="record__meta">第 {video.episode} 期配套资料 · {video.credits}</p>
+      <h1>{video.title}：参考文献与素材出处</h1>
+    </header>
+
+    <p class="video-section__note">
+      本页记录第 {video.episode} 期所依据的主要文献、站内延伸阅读，以及实际使用的历史照片、书影报刊资料与音乐署名。
+      <a href={video.route}>返回专题页</a> · <a href={video.scriptRoute}>阅读完整文稿</a>
+    </p>
+
+    <PageOutline label="本页目录" items={outlineItems} />
+
+    <section class="prose prose--section video-section" aria-labelledby="references-heading">
+      <h2 id="references-heading">参考文献</h2>
+      {video.references.map((group) => (
+        <div class="video-ref-group">
+          <h3>{group.group}</h3>
+          <ul class="record-list" role="list">
+            {group.items.map((item) => (
+              <li>
+                <p class="record__title">{item.title}</p>
+                <p class="record__summary">{item.detail}</p>
+                {item.links && item.links.length > 0 && (
+                  <p class="record__links">
+                    {item.links.map((link) => (
+                      <a href={link.href}>
+                        {link.label}
+                        {link.href.startsWith('http') && <span aria-hidden="true">{'\u202f↗'}</span>}
+                      </a>
+                    ))}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    {video.furtherReading && video.furtherReading.length > 0 && (
+      <section class="prose prose--section video-section" aria-labelledby="further-reading-heading">
+        <h2 id="further-reading-heading">延伸阅读</h2>
+        <ul class="record-list" role="list">
+          {video.furtherReading.map((item) => (
+            <li>
+              <p class="record__title">{item.title}</p>
+              <p class="record__summary">{item.detail}</p>
+              {item.links && item.links.length > 0 && (
+                <p class="record__links">
+                  {item.links.map((link) => (
+                    <a href={link.href}>
+                      {link.label}
+                      {link.href.startsWith('http') && <span aria-hidden="true">{'\u202f↗'}</span>}
+                    </a>
+                  ))}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="prose prose--section video-section" aria-labelledby="visual-assets-heading">
+      <h2 id="visual-assets-heading">历史图像与文献素材</h2>
+      <p class="video-section__note">{video.visualAssets.note}</p>
+
+      <div class="video-ref-group">
+        <h3>历史照片（{video.visualAssets.photos.length} 项）</h3>
+        <ul class="record-list video-asset-list" role="list">
+          {video.visualAssets.photos.map((photo) => (
+            <li class:list={['video-asset-list__item', !photo.thumb && 'video-asset-list__item--text-only']}>
+              {photo.thumb && (
+                <div class="video-asset-list__media">
+                  <img
+                    class="video-asset-list__thumb"
+                    src={photo.thumb.src}
+                    alt={`${photo.title}（低分辨率辨认缩略图）`}
+                    width={photo.thumb.width}
+                    height={photo.thumb.height}
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <div class="video-asset-list__body">
+                <p class="record__meta">{photo.chapter}</p>
+                <p class="record__title">{photo.title}</p>
+                <p class="record__note">年代：{photo.era}</p>
+                <p class="record__sources">
+                  来源：{photo.source}
+                  {photo.sourceUrl && (
+                    <>
+                      {' · '}
+                      <a href={photo.sourceUrl}>原始图库<span aria-hidden="true">{'\u202f↗'}</span></a>
+                    </>
+                  )}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="video-ref-group">
+        <h3>书影与报刊文献（{video.visualAssets.documents.length} 项）</h3>
+        <ul class="record-list video-asset-list" role="list">
+          {video.visualAssets.documents.map((doc) => (
+            <li class:list={['video-asset-list__item', !doc.thumb && 'video-asset-list__item--text-only']}>
+              {doc.thumb && (
+                <div class="video-asset-list__media">
+                  <img
+                    class="video-asset-list__thumb"
+                    src={doc.thumb.src}
+                    alt={`${doc.title}（低分辨率辨认缩略图）`}
+                    width={doc.thumb.width}
+                    height={doc.thumb.height}
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <div class="video-asset-list__body">
+                <p class="record__meta">{doc.chapter}</p>
+                <p class="record__title">{doc.title}</p>
+                <p class="record__note">版本与载体：{doc.edition}</p>
+                {doc.archiveRef && <p class="record__note">档案编号：{doc.archiveRef}</p>}
+                <p class="record__sources">
+                  说明：{doc.note}
+                  {doc.sourceUrl && (
+                    <>
+                      {' · '}
+                      <a href={doc.sourceUrl}>数字档案来源<span aria-hidden="true">{'\u202f↗'}</span></a>
+                    </>
+                  )}
+                </p>
+                {doc.links && doc.links.length > 0 && (
+                  <p class="record__links">
+                    {doc.links.map((link) => (
+                      <a href={link.href}>{link.label}</a>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="prose prose--section video-section" aria-labelledby="music-heading">
+      <h2 id="music-heading">音乐</h2>
+      <dl class="fact-list">
+        {video.production.music.map((track) => (
+          <div>
+            <dt>{track.role}</dt>
+            <dd>
+              {track.credit}{track.verification ? `（${track.verification}）` : ''}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="video-section__note">{video.production.rightsNote}</p>
+    </section>
+
+    <nav class="document-nav" aria-label="资料页导航">
+      <p class="document-nav__back"><a href={video.route}>« 返回《{video.title}》专题页</a></p>
+      <div class="document-nav__siblings">
+        <span class="document-nav__prev"><a href="/videos/">« 视频列表</a></span>
+        <span class="document-nav__next"><a href={video.scriptRoute}>阅读完整文稿 »</a></span>
+      </div>
+    </nav>
+  </SectionLayout>
+</BaseLayout>

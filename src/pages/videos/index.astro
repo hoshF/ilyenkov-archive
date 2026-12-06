@@ -1,0 +1,45 @@
+---
+import { site } from '../../lib/editorial';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionLayout from '../../components/SectionLayout.astro';
+import { getVideos } from '../../lib/videos';
+
+const videos = await getVideos();
+---
+
+<BaseLayout title="视频" description={`伊里因科夫及其相关研究视频，由${site.group.name}制作维护。`}>
+  <SectionLayout pinned modifier="section-index">
+    <h1 class="visually-hidden">视频</h1>
+    <p class="videos-positioning">伊里因科夫及其相关研究视频</p>
+
+    {videos.length > 0 ? (
+      <ul class="record-list video-list" role="list">
+        {videos.map((video) => (
+          <li class="video-list__item">
+            <a class="video-list__thumb-link" href={video.route} aria-label={`进入《${video.title}》专题页`}>
+              <img
+                class="video-list__thumb"
+                src={video.cover.src}
+                alt={video.cover.alt}
+                width={video.cover.width}
+                height={video.cover.height}
+              />
+            </a>
+            <div class="video-list__body">
+              <h2 class="record__title"><a href={video.route}>{video.title}</a></h2>
+              <p class="record__original">
+                第 {video.episode} 期 · {video.displayDuration ?? video.duration}{video.published && <> · <time datetime={video.published}>{video.published}</time></>}
+              </p>
+              <p class="record__summary">{video.listSummary ?? video.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="prose prose--page">
+        <h2>当前状态</h2>
+        <p>暂无公开的视频专题。</p>
+      </div>
+    )}
+  </SectionLayout>
+</BaseLayout>

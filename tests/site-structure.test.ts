@@ -182,7 +182,7 @@ describe('website-approved data adapter', () => {
     const nav = notFound.match(/<nav[^>]*aria-label="主要导航"[^>]*>([\s\S]*?)<\/nav>/)![1];
     expect(nav).not.toContain('aria-current');
     expect([...withoutHiddenDecoration(nav).matchAll(/<a[^>]*>([^<]*)<\/a>/g)].map(([, label]) => label))
-      .toEqual(['档案', '书籍', '术语库', '研究', '小组', '讨论']);
+      .toEqual(['档案', '书籍', '视频', '术语库', '研究', '小组', '讨论']);
 
     // 纯静态：没有脚本，也不在本轮引入 canonical / OG / robots meta。
     expect(notFound).not.toContain('<script');
@@ -1244,7 +1244,7 @@ describe('public navigation', () => {
     const homepage = readFileSync(path.join(process.cwd(), 'dist', 'index.html'), 'utf8');
     const nav = homepage.match(/<nav class="site-header__nav"[\s\S]*?<\/nav>/)![0];
     expect(site.navigation.map(({ href }) => href))
-      .toEqual(['/archive/', '/books/', '/glossary/', '/research/', '/group/']);
+      .toEqual(['/archive/', '/books/', '/videos/', '/glossary/', '/research/', '/group/']);
     expect([...nav.matchAll(/href="([^"]+)"/g)].map(([, href]) => href))
       .toEqual([...site.navigation.map(({ href }) => href), site.forumUrl]);
     expect(nav).not.toContain('href="/updates/"');
@@ -1921,6 +1921,6 @@ describe('forum entrances', () => {
     const html = readFileSync(builtRoutePath('/research'), 'utf8');
     const markup = html.match(/<nav class="site-header__nav"[^>]*>([\s\S]*?)<\/nav>/)![1];
     expect(markup).not.toMatch(/<\/a>\s+<a/);
-    expect(site.navigation.length + 1).toBe(6);
+    expect(site.navigation.length + 1).toBe(7);
   });
 });

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SectionLayout from '../../../components/SectionLayout.astro';
+import ReadingTocBehavior from '../../../components/ReadingTocBehavior.astro';
+import PageOutline from '../../../components/PageOutline.astro';
+import { READING_OUTLINE_MINIMUM, readingToc } from '../../../lib/reading-toc';
+import { getVideos, type VideoEpisode } from '../../../lib/videos';
+
+export async function getStaticPaths() {
+  const videos = await getVideos();
+  return videos.map((video) => ({ params: { id: video.id }, props: { video } }));
+}
+
+interface Props {
+  video: VideoEpisode;
+}
+
+const { video } = Astro.props;
+const publicDuration = video.displayDuration ?? video.duration;
+const toc = readingToc(video.scriptHeadings, video.scriptHtml);
+---
+
+<BaseLayout
+  title={`${video.title}（完整文稿）`}
+  description={`第 ${video.episode} 期视频《${video.title}》的完整正式文稿。`}
+  reading
+>
+  <SectionLayout toc={toc} reading>
+    <header class="document-header" slot="intro">
+      <p class="record__meta">
+        第 {video.episode} 期完整文稿 · {video.credits} · {publicDuration}
+      </p>
+      <h1 id={`video-script-${video.id}`}>{video.title}</h1>
+      <p class="document-header__original">
+        <a href={video.route}>返回专题页</a> · <a href={video.sourcesRoute}>参考文献与素材出处</a>
+      </p>
+    </header>
+
+    {toc.length >= READING_OUTLINE_MINIMUM && (
+      <div class="reading-outline" slot="intro"><PageOutline label="本文目录" items={toc} /></div>
+    )}
+
+    <article aria-labelledby={`video-script-${video.id}`}>
+      <div class="prose" set:html={video.scriptHtml} />
+    </article>
+
+    <nav class="document-nav" aria-label="视频文稿导航">
+      <p class="document-nav__back"><a href={video.route}>« 返回《{video.title}》专题页</a></p>
+      <div class="document-nav__siblings">
+        <span class="document-nav__prev"><a href="/videos/">« 视频列表</a></span>
+        <span class="document-nav__next"><a href={video.sourcesRoute}>参考文献与素材出处 »</a></span>
+      </div>
+    </nav>
+  </SectionLayout>
+</BaseLayout>
+
+<ReadingTocBehavior />

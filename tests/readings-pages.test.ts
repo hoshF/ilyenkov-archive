@@ -159,6 +159,7 @@ describe('Readings public series detail and research entry', () => {
     const expected = [
       { href: '/archive/', label: '档案' },
       { href: '/books/', label: '书籍' },
+      { href: '/videos/', label: '视频' },
       { href: '/glossary/', label: '术语库' },
       { href: '/research/', label: '研究' },
       { href: '/group/', label: '小组' },

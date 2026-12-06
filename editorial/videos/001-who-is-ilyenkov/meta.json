@@ -1,0 +1,597 @@
+{
+  "id": "001-who-is-ilyenkov",
+  "episode": 1,
+  "title": "伊里因科夫是谁？",
+  "credits": "中文伊里因科夫小组",
+  "summary": "从埃瓦尔德·瓦西里耶维奇·伊里因科夫的生平与 1954 年“十五条提纲”争论切入，依次介绍他对哲学研究对象、《资本论》辩证法、“观念的东西”、扎戈尔斯克盲聋儿童教育与普通学校思维培养，以及控制论时代人与机器关系的思考。",
+  "listSummary": "介绍伊里因科夫的生平、哲学思想及其主要研究工作。",
+  "displayDuration": "33:51",
+  "duration": "33:50.7",
+  "durationIso": "PT33M51S",
+  "status": "待发布",
+  "cover": {
+    "src": "/videos/001-who-is-ilyenkov/cover-16x9.png",
+    "width": 1920,
+    "height": 1080,
+    "alt": "《伊里因科夫是谁？》封面",
+    "note": "ILY-064 学术出版物式"
+  },
+  "bilibili": {
+    "status": "待发布",
+    "note": "正式视频尚未在 B 站上线，发布后将在此补充播放链接与发布日期。"
+  },
+  "timeline": {
+    "introOffsetSeconds": 52.5,
+    "note": "点击章节标题可跳转至完整文稿对应位置。",
+    "intro": {
+      "timestamp": "00:00",
+      "title": "片头",
+      "note": "音乐片头（52.5 秒）"
+    },
+    "chapters": [
+      {
+        "id": "CH01",
+        "timestamp": "00:52",
+        "exactSeconds": 52.5,
+        "title": "序言"
+      },
+      {
+        "id": "CH02",
+        "timestamp": "01:46",
+        "exactSeconds": 106.98,
+        "title": "一、从战争中走出的青年哲学家"
+      },
+      {
+        "id": "CH03",
+        "timestamp": "03:47",
+        "exactSeconds": 227.66,
+        "title": "二、哲学是一门关于思维的科学"
+      },
+      {
+        "id": "CH04",
+        "timestamp": "08:28",
+        "exactSeconds": 508.64,
+        "title": "三、从《资本论》中研究辩证法"
+      },
+      {
+        "id": "CH05",
+        "timestamp": "17:43",
+        "exactSeconds": 1063.8,
+        "title": "四、观念的东西是什么？"
+      },
+      {
+        "id": "CH06",
+        "timestamp": "22:36",
+        "exactSeconds": 1356.25,
+        "title": "五、人是怎样形成自己的思维的？"
+      },
+      {
+        "id": "CH07",
+        "timestamp": "27:31",
+        "exactSeconds": 1651.08,
+        "title": "六、机器、人的发展与思想遗产"
+      },
+      {
+        "id": "CH08",
+        "timestamp": "32:21",
+        "exactSeconds": 1941.73,
+        "title": "结语"
+      }
+    ],
+    "outro": {
+      "timestamp": "33:13",
+      "title": "片尾",
+      "note": "制作信息与音乐署名（37.3 秒）"
+    }
+  },
+  "production": {
+    "producer": "中文伊里因科夫小组",
+    "workflow": "Agent 辅助制作与人工审定",
+    "narration": "人工智能语音合成",
+    "spec": "1280×720 · 30 fps · 33:50.7（60921 帧）",
+    "music": [
+      {
+        "role": "片头曲",
+        "credit": "Mansun — Soundtrack 4 2 Lovers",
+        "detail": "器乐前奏（00:00.00–00:51.60）",
+        "verification": "公开发布授权待核查"
+      },
+      {
+        "role": "正文配乐",
+        "credit": "Richard Wagner — 管弦乐选段",
+        "detail": "7 段低音量平缓管弦乐片段（含 4 处纯旁白留白）",
+        "verification": "具体曲目名称、演奏录音版本及录音权利待核查"
+      },
+      {
+        "role": "片尾曲",
+        "credit": "fingerspit — The Red Strings Club",
+        "detail": "00:15.00–02:40.20（自第六章逝世纪念页起连续衔接至片尾）",
+        "verification": "公开发布授权待核查"
+      }
+    ],
+    "rightsNote": "本片所引历史照片、旧版书影与报刊影印及三类第三方音乐均处于公开发布前的来源考证与版权核查阶段。本页仅作学术文献与素材出处说明，不构成任何素材授权或版权声明；音频剪辑与音轨混音等技术记录保留于内部制作档案。"
+  },
+  "references": [
+    {
+      "group": "伊里因科夫主要著作与篇目",
+      "items": [
+        {
+          "title": "《关于哲学与自然及社会知识在其历史发展中相互关系问题的提纲》（“十五条提纲”，与瓦·伊·科罗维科夫合著，1954）",
+          "detail": "档案原件存莫斯科大学档案馆（Ф. 13. Оп. 2. Ед. 45. Л. 263–288），档案整理出版见《青年伊里因科夫：档案研究》（Direct-Media，2026）第 56 页起；全集收录版见《伊里因科夫全集》第 1 卷（Канон+，2019）第 354 页起。本片第二章引第 14 条见全集第 1 卷第 363 页。",
+          "links": [
+            { "label": "全集第 1 卷 · p. 354", "href": "/books/sobranie-sochineniy/tom-01/#p-354" },
+            { "label": "《青年伊里因科夫》书籍记录", "href": "/books/molodoy-ilyenkov/" }
+          ]
+        },
+        {
+          "title": "《马克思〈资本论〉中抽象和具体的辩证法》（1960）与《科学理论思维中抽象与具体的辩证法》（1956 完稿 / 1997 初版）",
+          "detail": "1960 年由莫斯科苏联科学院出版社初版；1956 年完整手稿初刊于 1997 年。全集收录版分见《伊里因科夫全集》第 1 卷第 23 页起与第 2 卷第 14 页起。本片第三章引现实具体、抽象与上升方法见全集第 2 卷第 17、146 页（非 1960 年单行本页码）。",
+          "links": [
+            { "label": "全集第 2 卷 · p. 14", "href": "/books/sobranie-sochineniy/tom-02/#p-14" },
+            { "label": "全集第 1 卷 · p. 23", "href": "/books/sobranie-sochineniy/tom-01/#p-23" },
+            { "label": "作品目录", "href": "/ilyenkov/works/#work-dialectics-abstract-concrete-capital" },
+            { "label": "本站书籍记录", "href": "/books/dialektika-abstraktnogo-i-konkretnogo/" }
+          ]
+        },
+        {
+          "title": "《辩证逻辑：历史与理论纲要》（1974）",
+          "detail": "1974 年由莫斯科政治出版社初版；全集收录版见《伊里因科夫全集》第 4 卷（Канон+，2020）第 222 页起。本片序言、第二章及第六章引思维定义与逻辑、认识论和辩证法同一性见全集第 4 卷第 223、413 页。",
+          "links": [
+            { "label": "全集第 4 卷 · p. 222", "href": "/books/sobranie-sochineniy/tom-04/#p-222" },
+            { "label": "作品目录", "href": "/ilyenkov/works/#work-dialectical-logic-history-theory" }
+          ]
+        },
+        {
+          "title": "《论普遍物》（1973）",
+          "detail": "1973 年初刊；全集收录版见《伊里因科夫全集》第 4 卷（Канон+，2020）第 55 页起。对应第三章关于收音机部件与“具体的普遍物”的论述。",
+          "links": [
+            { "label": "全集第 4 卷 · p. 55", "href": "/books/sobranie-sochineniy/tom-04/#p-55" },
+            { "label": "作品目录", "href": "/ilyenkov/works/#work-universal" }
+          ]
+        },
+        {
+          "title": "《观念的东西》（1962）与《观念东西的辩证法》（1976 手稿 / 1979 节刊 / 2009 完整版）",
+          "detail": "《观念的东西》初刊于《哲学百科全书》第 2 卷（1962）第 219–227 页，全集收录版见第 6 卷第 68 页起；《观念东西的辩证法》1979 年节刊于《哲学问题》，全集收录版据 1976 年手稿收入第 5 卷第 16 页起。本片第四章引活动图式、价值形式与双向转化见全集第 5 卷第 37、39、72、85 页。",
+          "links": [
+            { "label": "全集第 6 卷 · p. 68", "href": "/books/sobranie-sochineniy/tom-06/#p-68" },
+            { "label": "全集第 5 卷 · p. 16", "href": "/books/sobranie-sochineniy/tom-05/#p-16" },
+            { "label": "作品目录（百科条目）", "href": "/ilyenkov/works/#work-ideal-encyclopedia" },
+            { "label": "作品目录（长篇论文）", "href": "/ilyenkov/works/#work-dialectics-of-ideal-complete-2009" }
+          ]
+        },
+        {
+          "title": "《亚·伊·梅谢里亚科夫及其教育学》《人格的形成：科学实验的总结》（1977）与《人格究竟是什么？》（1979）",
+          "detail": "全集收录版分别见《伊里因科夫全集》第 5 卷（Канон+，2020）第 192、201、385 页起。本片第五章引扎戈尔斯克盲聋儿童教育、成人与儿童主动性转移及共同—分担活动见全集第 5 卷第 197 页。",
+          "links": [
+            { "label": "全集第 5 卷 · p. 192", "href": "/books/sobranie-sochineniy/tom-05/#p-192" },
+            { "label": "全集第 5 卷 · p. 201", "href": "/books/sobranie-sochineniy/tom-05/#p-201" },
+            { "label": "全集第 5 卷 · p. 385", "href": "/books/sobranie-sochineniy/tom-05/#p-385" },
+            { "label": "作品目录（人格的形成）", "href": "/ilyenkov/works/#work-personality-formation" },
+            { "label": "作品目录（人格究竟是什么）", "href": "/ilyenkov/works/#work-what-is-personality" }
+          ]
+        },
+        {
+          "title": "《知识与思维》（1973）",
+          "detail": "初刊于《教师报》（Учительская газета）1973 年 12 月 4 日第 2–3 页；全集收录版见《伊里因科夫全集》第 6 卷（Канон+，2022）第 314–319 页。本片第五章引知识掌握与思维培养统一见全集第 6 卷第 314 页。",
+          "links": [
+            { "label": "全集第 6 卷 · p. 314", "href": "/books/sobranie-sochineniy/tom-06/#p-314" },
+            { "label": "作品目录", "href": "/ilyenkov/works/#work-knowledge-and-thinking" }
+          ]
+        },
+        {
+          "title": "《机器与人、控制论与哲学》（与阿·斯·阿尔谢尼耶夫、瓦·瓦·达维多夫合著，1966）与《黑箱之谜》（1968，《论偶像与理想》）",
+          "detail": "《机器与人、控制论与哲学》初刊于《列宁的反映论与现代科学》（莫斯科：科学出版社，1966）第 265 页起；《黑箱之谜》初刊于《论偶像与理想》（莫斯科：政治出版社，1968）第 11 页起。全集收录版均见《伊里因科夫全集》第 3 卷（Канон+，2019），分见第 143 页起与第 274 页起；本片第六章引知识对象化与社会分工见全集第 3 卷第 153、156 页。",
+          "links": [
+            { "label": "全集第 3 卷 · p. 143", "href": "/books/sobranie-sochineniy/tom-03/#p-143" },
+            { "label": "全集第 3 卷 · p. 274", "href": "/books/sobranie-sochineniy/tom-03/#p-274" },
+            { "label": "作品目录（论偶像与理想）", "href": "/ilyenkov/works/#work-idols-and-ideals" }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "同期档案与生平文献",
+      "items": [
+        {
+          "title": "《青年伊里因科夫：档案研究》（叶·埃·伊列什编著，安·德·迈丹斯基学术主编，Direct-Media，2026，ISBN 978-5-4499-5517-3）",
+          "detail": "据本书所录同期档案核对 1953 年自传（9 月 16 日）、学位确认文件（11 月 13 日）、哲学所入职申请（10 月 10 日）、文化部调配信（11 月 9 日）、莫大任课命令（12 月 7 日）、1955 年 3 月 29 日哲学系学术委员会决定，以及致赫鲁晓夫信与致《哲学问题》编辑部信。",
+          "links": [
+            { "label": "本站书籍记录", "href": "/books/molodoy-ilyenkov/" },
+            { "label": "叶莲娜·伊列什", "href": "/research/researchers/elena-illesh/" },
+            { "label": "安德烈·迈丹斯基", "href": "/research/researchers/andrey-maidansky/" }
+          ]
+        },
+        {
+          "title": "列·康·瑙缅科：《埃瓦尔德·瓦西里耶维奇·伊里因科夫》讣告（《哲学问题》，1979 年第 6 期，第 182–184 页）",
+          "detail": "用于核对伊里因科夫逝世日期（1979 年 3 月 21 日）及享年 55 岁等基本生平事实。",
+          "links": [
+            { "label": "伊里因科夫年表", "href": "/ilyenkov/timeline/" }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "国际研究与学术活动出处",
+      "items": [
+        {
+          "title": "戴维·巴克赫斯特：《苏联哲学中的意识与革命》（David Bakhurst, Consciousness and Revolution in Soviet Philosophy: From the Bolsheviks to Evald Ilyenkov，剑桥大学出版社，1991）",
+          "detail": "对应第六章 1991 年英文世界系统研究节点（剑桥大学出版社纸本 1991 年出版，数字版 2009 年上线）。",
+          "links": [
+            { "label": "剑桥大学出版社书目", "href": "https://www.cambridge.org/core/books/consciousness-and-revolution-in-soviet-philosophy/1607382A7DDF0D19069E4B9A351242CD" }
+          ]
+        },
+        {
+          "title": "国际伊里因科夫之友网络（International Friends of Ilyenkov, IFI）",
+          "detail": "2012 年形成，2014 年 4 月 15–16 日在赫尔辛基举办首届国际研讨会。",
+          "links": [
+            { "label": "本站 IFI 专题页", "href": "/research/ifi/" },
+            { "label": "IFI 官方历史页", "href": "https://ilyenkovfriends.org/history/" }
+          ]
+        },
+        {
+          "title": "第二十五届伊里因科夫学术报告会及 2024 年百年纪念综述",
+          "detail": "2024 年 2 月 17–18 日举行线上第二十五届报告会；利亚什科综述载于《经济与社会人文研究》2024 年第 3 期第 173–181 页。",
+          "links": [
+            { "label": "本站学术报告会专题页", "href": "/research/readings/" },
+            { "label": "2024 年综述 DOI", "href": "https://doi.org/10.24151/2409-1073-2024-3-173-181" }
+          ]
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "《伊里因科夫全集》（Собрание сочинений）十卷本总览",
+      "detail": "俄文原版多卷本分卷书目、出版信息与篇目目录索引，可按卷查阅本片引用的全部原著篇目。",
+      "links": [
+        { "label": "进入全集总览", "href": "/books/sobranie-sochineniy/" }
+      ]
+    },
+    {
+      "title": "伊里因科夫生平、年表与作品目录",
+      "detail": "本站按阶段整理的生平叙述、逐年大事记与按体裁分类的作品总目。",
+      "links": [
+        { "label": "生平", "href": "/ilyenkov/life/" },
+        { "label": "年表", "href": "/ilyenkov/timeline/" },
+        { "label": "作品目录", "href": "/ilyenkov/works/" }
+      ]
+    },
+    {
+      "title": "《“伊里因科夫案件”与“季诺维也夫案件”》（叶·埃·伊列什，2017）",
+      "detail": "关于 1950 年代莫斯科大学哲学系论争与哲学所档案背景的专题研究中文译文。",
+      "links": [
+        { "label": "阅读本站译文", "href": "/archive/delo-ilyenkova-i-delo-zinovieva-2017/" }
+      ]
+    },
+    {
+      "title": "“观念的东西”相关译文与研究论文集",
+      "detail": "围绕伊里因科夫观念性理论的当代研究译文及英文论文集书目记录。",
+      "links": [
+        { "label": "译文：观念东西的实在性", "href": "/archive/reality-of-the-ideal/" },
+        { "label": "《观念东西的辩证法》书籍记录", "href": "/books/dialectics-of-the-ideal-ilyenkov-creative-soviet-marxism/" }
+      ]
+    },
+    {
+      "title": "扎戈尔斯克实验与思维教育相关译文",
+      "detail": "探讨维果茨基、索科良斯基、梅谢里亚科夫与伊里因科夫教育实验及理论意义的两篇研究译文。",
+      "links": [
+        { "label": "译文：教育与自然：扎戈尔斯克实验的启示", "href": "/archive/education-and-nature-lessons-of-the-zagorsk-experiment/" },
+        { "label": "译文：维果茨基、索科良斯基与扎戈尔斯克实验", "href": "/archive/vygotsky-sokolyansky-zagorsk-experiment/" }
+      ]
+    },
+    {
+      "title": "辩证逻辑、语言与当代国际研究",
+      "detail": "延伸了解伊里因科夫逻辑思想与国际伊里因科夫研究代表性著作。",
+      "links": [
+        { "label": "译文：思想与语言在伊里因科夫逻辑中的关系", "href": "/archive/thought-and-language-in-ilyenkov-logic/" },
+        { "label": "《智慧唯物主义》书籍记录", "href": "/books/intelligent-materialism-ilyenkov-pavlov-2018/" },
+        { "label": "《问题的核心》书籍记录", "href": "/books/the-heart-of-the-matter-bakhurst-2023/" }
+      ]
+    }
+  ],
+  "visualAssets": {
+    "note": "以下列出本片实际使用的 19 项历史照片与 11 项书影报刊文献。为便于读者辨认，历史照片与 1960–1974 年旧版出版物仅展示低分辨率辨认缩略图；现代出版物内页仅作书目与档案著录，不展示内页扫描。未核实的拍摄年份、同行人物与插画署名均如实标注待考证，不作未经核实的版权声明。",
+    "photos": [
+      {
+        "id": "ILY-052",
+        "chapter": "序言；结语",
+        "title": "1960 年代侧身微笑肖像",
+        "era": "1960 年代（具体年份与摄影者待考证）",
+        "source": "历史照片数字化合集（附俄文题注）；原始出处与授权待核查",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-01.jpg", "width": 240, "height": 309 }
+      },
+      {
+        "id": "ILY-063",
+        "chapter": "第一章",
+        "title": "童年时期戴毛帽微笑特写",
+        "era": "童年时期，约 1920 年代末至 1930 年代初（具体年份待考证）",
+        "source": "历史照片数字化合集（附俄文题注）；原始出处与授权待核查",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-02.jpg", "width": 240, "height": 160 }
+      },
+      {
+        "id": "ILY-064",
+        "chapter": "第一章；结语；本期封面",
+        "title": "少年／青年早期正面肖像",
+        "era": "青年早期，约 1930 年代末至 1940 年代初（具体年份待考证）",
+        "source": "历史照片数字化合集；caute.ru 伊里因科夫家庭档案图库（fam/1.html）",
+        "sourceUrl": "http://caute.ru/ilyenkov/fam/1.html",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-03.jpg", "width": 240, "height": 360 }
+      },
+      {
+        "id": "ILY-065",
+        "chapter": "第一章",
+        "title": "卫国战争前线军装肖像",
+        "era": "1943–1945 年（具体年份与军衔细节待进一步核对）",
+        "source": "历史照片数字化合集；caute.ru 伊里因科夫家庭档案图库（fam/1.html）",
+        "sourceUrl": "http://caute.ru/ilyenkov/fam/1.html",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-04.jpg", "width": 240, "height": 333 }
+      },
+      {
+        "id": "ILY-066",
+        "chapter": "第一章",
+        "title": "与父亲瓦西里·伊里因科夫在自行火炮前合影",
+        "era": "1945 年（具体日期与前线地点待考证）",
+        "source": "历史照片数字化合集；caute.ru 伊里因科夫家庭档案图库（fam/1.html）",
+        "sourceUrl": "http://caute.ru/ilyenkov/fam/1.html",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-05.jpg", "width": 240, "height": 160 }
+      },
+      {
+        "id": "ILY-050",
+        "chapter": "第一章；结语",
+        "title": "莫斯科大学哲学系研究生时期户外肖像",
+        "era": "莫大研究生时期，约 1940 年代末至 1950 年代初（具体年份与摄影者待考证）",
+        "source": "历史照片数字化合集；caute.ru 伊里因科夫档案图库（arch/）",
+        "sourceUrl": "http://caute.ru/ilyenkov/arch/",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-06.jpg", "width": 240, "height": 160 }
+      },
+      {
+        "id": "ILY-077",
+        "chapter": "第一章",
+        "title": "莫斯科大学主楼前师生／同学合影",
+        "era": "待考证（1953 年莫大新主楼建成后；合影团体与人物名单待考证）",
+        "source": "caute.ru 伊里因科夫家庭档案图库（fam/2.html）",
+        "sourceUrl": "http://caute.ru/ilyenkov/fam/211.jpg",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-07.jpg", "width": 240, "height": 147 }
+      },
+      {
+        "id": "ILY-001",
+        "chapter": "第二章",
+        "title": "青年正面半身肖像",
+        "era": "待考证（约 1940 年代末至 1950 年代）",
+        "source": "caute.ru 伊里因科夫家庭档案图库（fam/2.html）及网络存档",
+        "sourceUrl": "http://caute.ru/ilyenkov/fam/2.html",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-08.jpg", "width": 240, "height": 310 }
+      },
+      {
+        "id": "ILY-078",
+        "chapter": "第二章",
+        "title": "哲学研究所／学术会议讨论现场",
+        "era": "待考证（会议年份、主题及与会者姓名待考证）",
+        "source": "caute.ru 伊里因科夫档案图库（arch/）",
+        "sourceUrl": "http://caute.ru/ilyenkov/arch/",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-09.jpg", "width": 240, "height": 277 }
+      },
+      {
+        "id": "ILY-003",
+        "chapter": "第二章",
+        "title": "中年正面讲授手势近景肖像",
+        "era": "待考证",
+        "source": "网络收集档案（原始出处与拍摄年份待考证）",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-10.jpg", "width": 240, "height": 135 }
+      },
+      {
+        "id": "ILY-177",
+        "chapter": "第二章",
+        "title": "柏林黑格尔墓碑特写",
+        "era": "待考证（约 1960 年代；拍摄者待考证）",
+        "source": "caute.ru 伊里因科夫家庭档案图库（fam/6.html）",
+        "sourceUrl": "http://caute.ru/ilyenkov/fam/606.jpg",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-11.jpg", "width": 240, "height": 176 }
+      },
+      {
+        "id": "ILY-165",
+        "chapter": "第三章",
+        "title": "著作手写题词与签名页",
+        "era": "1960 年代原题词与 2004 年 12 月 29 日后补题词（原始赠书对象全文待进一步核对）",
+        "source": "caute.ru 伊里因科夫档案图库（arch/）",
+        "sourceUrl": "http://caute.ru/ilyenkov/arch/daiksig.jpg",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-12.jpg", "width": 240, "height": 395 }
+      },
+      {
+        "id": "ILY-068",
+        "chapter": "第三章",
+        "title": "青年时期收音机旁室内坐像",
+        "era": "待考证（约 1940 年代）",
+        "source": "caute.ru 伊里因科夫家庭档案图库（fam/1.html）及网络存档",
+        "sourceUrl": "http://caute.ru/ilyenkov/fam/1.html",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-13.jpg", "width": 240, "height": 128 }
+      },
+      {
+        "id": "ILY-051",
+        "chapter": "第四章",
+        "title": "1960 年代戴眼镜暗调肖像",
+        "era": "1960 年代（具体年份、地点与摄影者待考证）",
+        "source": "历史照片数字化合集；caute.ru 伊里因科夫档案图库（arch/）",
+        "sourceUrl": "http://caute.ru/ilyenkov/arch/",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-14.jpg", "width": 240, "height": 320 }
+      },
+      {
+        "id": "ILY-079",
+        "chapter": "第五章",
+        "title": "伊里因科夫与亚历山大·苏沃洛夫近景交流",
+        "era": "待考证（约 1970 年代；地点与摄影者待考证，目前仅存低清存档）",
+        "source": "caute.ru 伊里因科夫档案图库（arch/）",
+        "sourceUrl": "http://caute.ru/ilyenkov/arch/iletsuv-.jpg",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-15.jpg", "width": 240, "height": 185 }
+      },
+      {
+        "id": "ILY-048",
+        "chapter": "第五章",
+        "title": "戴眼镜深色外套半身肖像",
+        "era": "待考证",
+        "source": "网络收集档案（原始来源、拍摄年代与摄影者待考证）",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-16.jpg", "width": 240, "height": 295 }
+      },
+      {
+        "id": "ILY-071",
+        "chapter": "第六章",
+        "title": "哲学研究所交谈场景",
+        "era": "待考证（约 1960–1970 年代；场合与同行人物姓名待考证）",
+        "source": "caute.ru 伊里因科夫档案图库（arch/）",
+        "sourceUrl": "http://caute.ru/ilyenkov/arch/ifb.jpg",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-17.jpg", "width": 240, "height": 163 }
+      },
+      {
+        "id": "ILY-049",
+        "chapter": "第六章；结语",
+        "title": "1979 年晚年室内特写肖像",
+        "era": "1979 年（具体月份、场合与摄影者待考证）",
+        "source": "历史照片数字化合集；caute.ru 伊里因科夫档案图库（arch/）",
+        "sourceUrl": "http://caute.ru/ilyenkov/arch/",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-18.jpg", "width": 240, "height": 173 }
+      },
+      {
+        "id": "ILY-080",
+        "chapter": "结语",
+        "title": "室内弹奏钢琴侧面像",
+        "era": "待考证（约 1950 年代；地点待考证）",
+        "source": "caute.ru 伊里因科夫家庭档案图库（fam/2.html）及网络存档",
+        "sourceUrl": "http://caute.ru/ilyenkov/fam/2.html",
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/photo-19.jpg", "width": 240, "height": 170 }
+      }
+    ],
+    "documents": [
+      {
+        "id": "LIT-005",
+        "chapter": "第二章",
+        "title": "1954 年“十五条提纲”档案整理出版正文首页",
+        "edition": "《青年伊里因科夫：档案研究》（Direct-Media，2026，ISBN 978-5-4499-5517-3），书页第 56 页",
+        "archiveRef": "莫斯科大学档案馆（Архив МГУ）Ф. 13. Оп. 2. Ед. 45. Л. 263–288",
+        "note": "为现代档案整理出版页（1954 年原始打字稿影印件暂缺）；因属现代出版物内页，本页不展示缩略图。",
+        "links": [
+          { "label": "《青年伊里因科夫》书籍记录", "href": "/books/molodoy-ilyenkov/" },
+          { "label": "全集第 1 卷 · p. 354", "href": "/books/sobranie-sochineniy/tom-01/#p-354" }
+        ]
+      },
+      {
+        "id": "LIT-003",
+        "chapter": "第二章；第六章",
+        "title": "《辩证逻辑：历史与理论纲要》1974 年初版封面",
+        "edition": "Э. В. Ильенков. Диалектическая логика. Очерки истории и теории. — М.: Политиздат, 1974",
+        "note": "历史出版物封面影印（原载 filorus.ru 历史文献数字档案）；引用边界待核查。",
+        "sourceUrl": "https://filorus.ru/",
+        "links": [
+          { "label": "全集第 4 卷 · p. 222", "href": "/books/sobranie-sochineniy/tom-04/#p-222" }
+        ],
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/doc-1974-logic-cover.jpg", "width": 240, "height": 390 }
+      },
+      {
+        "id": "LIT-001",
+        "chapter": "第三章",
+        "title": "《马克思〈资本论〉中抽象和具体的辩证法》1960 年初版封面",
+        "edition": "Э. В. Ильенков. Диалектика абстрактного и конкретного в «Капитале» Маркса. — М.: Изд-во АН СССР, 1960",
+        "note": "历史出版物硬壳封面影印（原载 filorus.ru 历史文献数字档案）；引用边界待核查。",
+        "sourceUrl": "https://filorus.ru/",
+        "links": [
+          { "label": "全集第 2 卷 · p. 14", "href": "/books/sobranie-sochineniy/tom-02/#p-14" },
+          { "label": "本站书籍记录", "href": "/books/dialektika-abstraktnogo-i-konkretnogo/" }
+        ],
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/doc-1960-capital-cover.jpg", "width": 240, "height": 395 }
+      },
+      {
+        "id": "LIT-002",
+        "chapter": "第三章",
+        "title": "《马克思〈资本论〉中抽象和具体的辩证法》1960 年初版扉页",
+        "edition": "Э. В. Ильенков. Диалектика абстрактного и конкретного в «Капитале» Маркса. — М.: Изд-во АН СССР, 1960",
+        "note": "历史出版物扉页影印（原载 filorus.ru 历史文献数字档案）；引用边界待核查。",
+        "sourceUrl": "https://filorus.ru/",
+        "links": [
+          { "label": "全集第 2 卷 · p. 14", "href": "/books/sobranie-sochineniy/tom-02/#p-14" }
+        ],
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/doc-1960-capital-titlepage.jpg", "width": 240, "height": 374 }
+      },
+      {
+        "id": "LIT-007",
+        "chapter": "第四章",
+        "title": "《观念东西的辩证法》全集第 5 卷正文首页",
+        "edition": "《伊里因科夫全集》第 5 卷（М.: Канон+ РООИ «Реабилитация»，2025 年印次，ISBN 978-5-88373-666-6），书页第 16 页",
+        "note": "现代文集版式参考页（1979 年《哲学问题》原刊影印页暂缺）；因属现代出版物内页，本页不展示缩略图。",
+        "links": [
+          { "label": "全集第 5 卷 · p. 16", "href": "/books/sobranie-sochineniy/tom-05/#p-16" }
+        ]
+      },
+      {
+        "id": "LIT-012",
+        "chapter": "第五章",
+        "title": "《知识与思维》1973 年《教师报》原报影印",
+        "edition": "Э. В. Ильенков. Знание и мышление // Учительская газета, 4 декабря 1973 г., с. 2–3",
+        "note": "历史报刊原件影印（原载 filorus.ru 报刊影印档案）；引用边界待核查。",
+        "sourceUrl": "https://filorus.ru/",
+        "links": [
+          { "label": "全集第 6 卷 · p. 314", "href": "/books/sobranie-sochineniy/tom-06/#p-314" }
+        ],
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/doc-1973-newspaper.jpg", "width": 240, "height": 58 }
+      },
+      {
+        "id": "LIT-008",
+        "chapter": "第六章",
+        "title": "《列宁的反映论与现代科学》1966 年原版封面",
+        "edition": "Ленинская теория отражения и современная наука. — М.: Наука, 1966",
+        "note": "《机器与人、控制论与哲学》原初发表载体封面影印（原载 filorus.ru 历史文献数字档案）；引用边界待核查。",
+        "sourceUrl": "https://filorus.ru/",
+        "links": [
+          { "label": "全集第 3 卷 · p. 143", "href": "/books/sobranie-sochineniy/tom-03/#p-143" }
+        ],
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/doc-1966-lenin-cover.jpg", "width": 240, "height": 378 }
+      },
+      {
+        "id": "LIT-009",
+        "chapter": "第六章",
+        "title": "《机器与人、控制论与哲学》1966 年原始出版首页",
+        "edition": "А. С. Арсеньев, Э. В. Ильенков, В. В. Давыдов. Машина и человек, кибернетика и философия // Ленинская теория отражения и современная наука. — М.: Наука, 1966. С. 265",
+        "note": "载三位合著者署名及首段原文（原载 filorus.ru 历史文献数字档案）；引用边界待核查。",
+        "sourceUrl": "https://filorus.ru/",
+        "links": [
+          { "label": "全集第 3 卷 · p. 143", "href": "/books/sobranie-sochineniy/tom-03/#p-143" }
+        ],
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/doc-1966-machines-p265.jpg", "width": 240, "height": 385 }
+      },
+      {
+        "id": "LIT-010",
+        "chapter": "第六章",
+        "title": "《论偶像与理想》1968 年初版封面",
+        "edition": "Э. В. Ильенков. Об идолах и идеалах. — М.: Политиздат, 1968",
+        "note": "历史出版物初版封面影印（原载 filorus.ru 历史文献数字档案）；封面设计者署名及引用边界待核查。",
+        "sourceUrl": "https://filorus.ru/",
+        "links": [
+          { "label": "全集第 3 卷 · p. 274", "href": "/books/sobranie-sochineniy/tom-03/#p-274" }
+        ],
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/doc-1968-idols-cover.jpg", "width": 240, "height": 377 }
+      },
+      {
+        "id": "LIT-011",
+        "chapter": "第六章",
+        "title": "《黑箱之谜》1968 年原始出版首页（含原版插画）",
+        "edition": "Э. В. Ильенков. Тайна Черного Ящика // Об идолах и идеалах. — М.: Политиздат, 1968. С. 11",
+        "note": "原载 filorus.ru 历史文献数字档案；原书插画作者署名及引用边界待核查。",
+        "sourceUrl": "https://filorus.ru/",
+        "links": [
+          { "label": "全集第 3 卷 · p. 274", "href": "/books/sobranie-sochineniy/tom-03/#p-274" }
+        ],
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/doc-1968-blackbox-p11.jpg", "width": 240, "height": 322 }
+      },
+      {
+        "id": "LIT-004",
+        "chapter": "第六章",
+        "title": "《辩证逻辑：历史与理论纲要》1974 年初版扉页",
+        "edition": "Э. В. Ильенков. Диалектическая логика. Очерки истории и теории. — М.: Политиздат, 1974",
+        "note": "历史出版物扉页影印（原载 filorus.ru 历史文献数字档案）；引用边界待核查。",
+        "sourceUrl": "https://filorus.ru/",
+        "links": [
+          { "label": "全集第 4 卷 · p. 222", "href": "/books/sobranie-sochineniy/tom-04/#p-222" }
+        ],
+        "thumb": { "src": "/videos/001-who-is-ilyenkov/thumbs/doc-1974-logic-titlepage.jpg", "width": 240, "height": 404 }
+      }
+    ]
+  }
+}

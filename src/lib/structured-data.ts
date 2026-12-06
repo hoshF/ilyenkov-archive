@@ -3,6 +3,7 @@ import type { Book } from './books';
 import type { CollectedWorks, CollectedWorksVolume } from './collected-works';
 import type { PublicIlyenkovProfile } from './research-records';
 import type { ReadableDocument } from './site-data';
+import type { VideoEpisode } from './videos';
 
 /**
  * schema.org 结构化数据：只描述页面上已经公开的事实，不新增编辑判断。
@@ -122,6 +123,23 @@ export function personNode(
     description: profile.description,
     sameAs: (profile.resources ?? []).filter((resource) => resource.kind === 'wikipedia_zh').map((resource) => resource.url),
     image: portrait ? absolute(pageUrl, portrait.src) : undefined,
+    mainEntityOfPage: { '@id': `${pageUrl.href}#webpage` },
+  };
+}
+
+export function videoNode(pageUrl: URL, video: VideoEpisode): JsonLdNode {
+  return {
+    '@type': 'VideoObject',
+    '@id': `${pageUrl.href}#video`,
+    url: pageUrl.href,
+    name: video.title,
+    description: video.summary,
+    inLanguage: 'zh-CN',
+    duration: video.durationIso,
+    thumbnailUrl: absolute(pageUrl, video.cover.src),
+    uploadDate: video.published ?? undefined,
+    contentUrl: video.bilibili.url ?? undefined,
+    publisher: { '@id': organizationId(pageUrl) },
     mainEntityOfPage: { '@id': `${pageUrl.href}#webpage` },
   };
 }
