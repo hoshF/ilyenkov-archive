@@ -41,7 +41,7 @@ const workGroups = [...worksByType].sort(([left], [right]) => {
           {editorial.typeNotes[type] && <p class="works-catalog-section__note">{editorial.typeNotes[type]}</p>}
           <ol class="record-list">
             {entries.map((work) => (
-              <li>
+              <li id={work.id}>
                 <article class="catalog-record">
                   <p class="record__meta">{work.year}</p>
                   <div class="catalog-record__content">

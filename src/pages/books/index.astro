@@ -4,12 +4,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionLayout from '../../components/SectionLayout.astro';
 import BookCard from '../../components/BookCard.astro';
 import { getBooks, groupBooks } from '../../lib/books';
+import { getCollectedWorks } from '../../lib/collected-works';
 
 const books = await getBooks();
 const groups = groupBooks(books);
+const collectedWorks = getCollectedWorks();
 ---
 
-<BaseLayout title="书籍" description={`由${site.group.name}制作并公开维护的成书记录。`}>
+<BaseLayout title="书籍" description={`由${site.group.name}制作并公开维护的成书记录与俄文全集书目。`}>
   <SectionLayout pinned modifier="section-index">
     <h1 class="visually-hidden">书籍</h1>
     <p class="books-positioning">伊里因科夫著作与相关研究的中文译本</p>
@@ -42,6 +44,21 @@ const groups = groupBooks(books);
             ))}
           </section>
         ))}
+
+        <section class="book-category" aria-labelledby="category-collected-works">
+          <h2 id="category-collected-works">俄文原版全集</h2>
+          <ul class="record-list">
+            <li>
+              <p class="record__title">
+                <a href={collectedWorks.route}>《{collectedWorks.titleZh}》</a>
+              </p>
+              <span class="record__original" lang="ru">{collectedWorks.originalTitle}</span>
+              <span class="record__meta record__meta--after">
+                {collectedWorks.years} · 俄文原版多卷本 · 共 {collectedWorks.volumes.length} 卷（已核对 {collectedWorks.verifiedVolumeCount} 卷目录）
+              </span>
+            </li>
+          </ul>
+        </section>
       </div>
     ) : (
       <div class="prose prose--page">

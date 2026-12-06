@@ -1,5 +1,6 @@
 import { site } from './editorial';
 import type { Book } from './books';
+import type { CollectedWorks, CollectedWorksVolume } from './collected-works';
 import type { PublicIlyenkovProfile } from './research-records';
 import type { ReadableDocument } from './site-data';
 
@@ -121,6 +122,35 @@ export function personNode(
     description: profile.description,
     sameAs: (profile.resources ?? []).filter((resource) => resource.kind === 'wikipedia_zh').map((resource) => resource.url),
     image: portrait ? absolute(pageUrl, portrait.src) : undefined,
+    mainEntityOfPage: { '@id': `${pageUrl.href}#webpage` },
+  };
+}
+
+export function collectedWorksVolumeNode(
+  pageUrl: URL,
+  series: CollectedWorks,
+  volume: CollectedWorksVolume,
+): JsonLdNode {
+  return {
+    '@type': 'Book',
+    '@id': `${pageUrl.href}#book`,
+    url: pageUrl.href,
+    name: `${series.titleZh}·第 ${volume.volume} 卷：${volume.titleZh}`,
+    alternateName: `${series.originalTitle}. Т. ${volume.volume}: ${volume.originalTitle}`,
+    inLanguage: 'ru',
+    author: { '@type': 'Person', name: series.author },
+    publisher: { '@type': 'Organization', name: series.publisher },
+    isbn: volume.isbn,
+    numberOfPages: volume.pages,
+    datePublished: volume.firstYear,
+    position: volume.volume,
+    image: absolute(pageUrl, volume.cover.src),
+    isPartOf: {
+      '@type': 'BookSeries',
+      name: series.titleZh,
+      alternateName: series.originalTitle,
+      url: absolute(pageUrl, series.route),
+    },
     mainEntityOfPage: { '@id': `${pageUrl.href}#webpage` },
   };
 }

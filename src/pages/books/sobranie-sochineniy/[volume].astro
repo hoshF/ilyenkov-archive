@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SectionLayout from '../../../components/SectionLayout.astro';
+import {
+  adjacentVolumes,
+  getCollectedWorks,
+  type CollectedWorksVolume,
+} from '../../../lib/collected-works';
+import { collectedWorksVolumeNode } from '../../../lib/structured-data';
+
+export function getStaticPaths() {
+  const series = getCollectedWorks();
+  return series.volumes.map((volume) => ({
+    params: { volume: volume.slug },
+    props: { volume },
+  }));
+}
+
+interface Props {
+  volume: CollectedWorksVolume;
+}
+
+const { volume } = Astro.props;
+const series = getCollectedWorks();
+const { previous, next } = adjacentVolumes(series.volumes, volume);
+
+const yearDisplay = [
+  `${volume.firstYear} 年`,
+  volume.verifiedPrintYear && volume.verifiedPrintYear !== volume.firstYear
+    ? `（核对 ${volume.verifiedPrintYear} 年印次）`
+    : '',
+  volume.yearNote ? `；${volume.yearNote}` : '',
+].join('');
+
+const pagesAndIsbn = `${volume.pages} 页 · ISBN ${volume.isbn}${volume.pagesNote ? `（${volume.pagesNote}）` : ''}`;
+---
+
+<BaseLayout
+  title={`第 ${volume.volume} 卷：${volume.titleZh}（${series.titleZh}）`}
+  description={`《${series.titleZh}》第 ${volume.volume} 卷《${volume.titleZh}》（${volume.originalTitle}）的书目信息、篇目目录与站内文献关联。`}
+  jsonLd={collectedWorksVolumeNode(Astro.url, series, volume)}
+>
+  <SectionLayout modifier="book-page">
+    <Breadcrumbs slot="breadcrumb" items={[
+      { label: '书籍', href: '/books/' },
+      { label: series.titleZh, href: series.route },
+      { label: `第 ${volume.volume} 卷：${volume.titleZh}` },
+    ]} />
+
+    <article>
+      <header class="book-header">
+        <div class="book-header__title">
+          <h1>第 {volume.volume} 卷：{volume.titleZh}</h1>
+          <p class="book-header__original" lang="ru">
+            {series.originalTitle}. Т. {volume.volume}: {volume.originalTitle}
+          </p>
+        </div>
+      </header>
+
+      <div class="book-header__body">
+        <div class="book-header__cover-panel">
+          <a href="#cover" class="book-header__cover-link" aria-label={`查看第 ${volume.volume} 卷《${volume.titleZh}》封面大图`}>
+            <img
+              class="book-header__cover"
+              src={volume.cover.src}
+              alt={`《${series.titleZh}》第 ${volume.volume} 卷《${volume.titleZh}》封面`}
+              width={volume.cover.width}
+              height={volume.cover.height}
+            />
+          </a>
+          <a href="#" id="cover" class="cover-lightbox" aria-label="关闭大图">
+            <img src={volume.cover.src} alt={`《${series.titleZh}》第 ${volume.volume} 卷《${volume.titleZh}》封面`} />
+          </a>
+        </div>
+
+        <div class="book-header__identity">
+          <dl class="fact-list">
+            <div>
+              <dt>所属套书</dt>
+              <dd><a href={series.route}>《{series.titleZh}》</a>（第 {volume.volume} 卷）</dd>
+            </div>
+            <div><dt>责任者</dt><dd>{series.author}</dd></div>
+            <div><dt>出版机构</dt><dd>{series.publisher}</dd></div>
+            <div><dt>出版年份</dt><dd>{yearDisplay}</dd></div>
+            <div><dt>页数与书号</dt><dd>{pagesAndIsbn}</dd></div>
+            {volume.editorialCredits && (
+              <div><dt>编审信息</dt><dd>{volume.editorialCredits}</dd></div>
+            )}
+            {volume.approvalNote && (
+              <div><dt>学术审批</dt><dd>{volume.approvalNote}</dd></div>
+            )}
+            {volume.reviewers && volume.reviewers.length > 0 && (
+              <div><dt>审稿人</dt><dd>{volume.reviewers.join('；')}</dd></div>
+            )}
+            <div>
+              <dt>核校状态</dt>
+              <dd>
+                {volume.verificationStatus === 'verified_local_scan'
+                  ? '已据实体本扫描件版权页与印刷目录核对'
+                  : '出版社预告书目著录，尚未核对正式印本或扫描件'}
+              </dd>
+            </div>
+            <div>
+              <dt>出版社书目</dt>
+              <dd><a href={volume.publisherUrl}>Канон+ 出版社单卷书目页</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <section class="prose prose--section book-introduction" aria-labelledby="introduction-heading">
+          <h2 id="introduction-heading">卷次简介</h2>
+          <div>
+            <p>{volume.summary}</p>
+            {volume.editionNote && <p>{volume.editionNote}</p>}
+          </div>
+        </section>
+      </div>
+
+      <section class="prose prose--section book-reading-section" aria-labelledby="toc-heading">
+        <h2 id="toc-heading">
+          篇目目录{volume.entryCount > 0 ? `（共 ${volume.entryCount} 篇）` : ''}
+        </h2>
+
+        {volume.sections.length > 0 ? (
+          volume.sections.map((section) => (
+            <div class="toc-section">
+              {(volume.sections.length > 1 || section.originalTitle) && (
+                <h3 class="toc-section__heading">
+                  {section.titleZh}
+                  {section.originalTitle && (
+                    <span class="toc-section__original" lang="ru">{section.originalTitle}</span>
+                  )}
+                </h3>
+              )}
+              <ol class="toc-list">
+                {section.entries.map((entry) => (
+                  <li id={`p-${entry.page}`} class="toc-entry">
+                    <span class="toc-entry__page" aria-label={`第 ${entry.page} 页`}>p. {entry.page}</span>
+                    <div class="toc-entry__body">
+                      <p class="toc-entry__title">{entry.titleZh}</p>
+                      <p class="toc-entry__original" lang="ru">{entry.originalTitle}</p>
+                      {entry.note && <p class="toc-entry__note">{entry.note}</p>}
+                      {entry.links && entry.links.length > 0 && (
+                        <p class="toc-entry__links">
+                          站内关联：
+                          {entry.links.map((link, index) => (
+                            <>
+                              <a href={link.href}>{link.label}</a>
+                              {index < entry.links!.length - 1 && ' · '}
+                            </>
+                          ))}
+                        </p>
+                      )}
+                      {entry.subitems && entry.subitems.length > 0 && (
+                        <details class="record-sources">
+                          <summary>展开分章目录（{entry.subitems.length} 节）</summary>
+                          <ol class="toc-sublist">
+                            {entry.subitems.map((sub) => (
+                              <li class="toc-subentry">
+                                <span class="toc-entry__page" aria-label={`第 ${sub.page} 页`}>p. {sub.page}</span>
+                                <div class="toc-entry__body">
+                                  <p class="toc-subentry__title">{sub.titleZh}</p>
+                                  <p class="toc-subentry__original" lang="ru">{sub.originalTitle}</p>
+                                </div>
+                              </li>
+                            ))}
+                          </ol>
+                        </details>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        ) : (
+          <p>{volume.tocPendingNote ?? '本卷完整目录尚未核对实体本或扫描件，待入库后补录。'}</p>
+        )}
+      </section>
+
+      <section class="prose prose--section book-reading-section" aria-labelledby="edition-access-heading">
+        <h2 id="edition-access-heading">版本区分与获取说明</h2>
+        <p>
+          本页记录的是俄文《伊里因科夫全集》（Канон+ 版）第 {volume.volume} 卷的收录版本及卷内页码，不等同于各篇作品的首次发表版本；作品本身的体裁与初版出处可对照<a href="/ilyenkov/works/">作品目录</a>。
+        </p>
+        <p>
+          本站仅公开维护全集的书目信息、目录索引与站内文献关联，不提供全集扫描原件或电子版下载。
+        </p>
+      </section>
+
+      <nav class="document-nav" aria-label="卷次导航">
+        <p class="document-nav__back">
+          <a href={series.route}>← 返回《{series.titleZh}》总览</a>
+        </p>
+        <div class="document-nav__siblings">
+          {previous && (
+            <p>
+              <a href={previous.route}>← 第 {previous.volume} 卷：{previous.titleZh}</a>
+            </p>
+          )}
+          {next && (
+            <p class="document-nav__next">
+              <a href={next.route}>第 {next.volume} 卷：{next.titleZh} →</a>
+            </p>
+          )}
+        </div>
+      </nav>
+    </article>
+  </SectionLayout>
+</BaseLayout>
