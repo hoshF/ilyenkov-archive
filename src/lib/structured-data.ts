@@ -126,6 +126,23 @@ export function personNode(
   };
 }
 
+export function collectedWorksSeriesNode(
+  pageUrl: URL,
+  series: CollectedWorks,
+): JsonLdNode {
+  return {
+    '@type': 'BookSeries',
+    '@id': `${pageUrl.href}#series`,
+    url: pageUrl.href,
+    name: series.titleZh,
+    alternateName: series.originalTitle,
+    inLanguage: 'ru',
+    author: { '@type': 'Person', name: series.author },
+    publisher: { '@type': 'Organization', name: series.publisher },
+    mainEntityOfPage: { '@id': `${pageUrl.href}#webpage` },
+  };
+}
+
 export function collectedWorksVolumeNode(
   pageUrl: URL,
   series: CollectedWorks,

@@ -59,6 +59,7 @@ export const CollectedWorksVolumeSchema = z.object({
   editorialCredits: z.string().trim().min(1).optional(),
   summary: z.string().trim().min(1),
   editionNote: z.string().trim().min(1).optional(),
+  publicVersionNotes: z.array(z.string().trim().min(1)).optional(),
   tocPendingNote: z.string().trim().min(1).optional(),
   sections: z.array(TocSectionSchema),
 }).strict();

@@ -3,13 +3,15 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import SectionLayout from '../../../components/SectionLayout.astro';
 import { getCollectedWorks } from '../../../lib/collected-works';
+import { collectedWorksSeriesNode } from '../../../lib/structured-data';
 
 const series = getCollectedWorks();
 ---
 
 <BaseLayout
   title={series.titleZh}
-  description={`Э. В. 伊里因科夫俄文《全集》（${series.originalTitle}）多卷本总览、出版信息与分卷目录索引。`}
+  description={`埃瓦尔德·伊里因科夫俄文《全集》（${series.originalTitle}）十卷本总览、分卷书目与篇目索引。`}
+  jsonLd={collectedWorksSeriesNode(Astro.url, series)}
 >
   <SectionLayout modifier="section-index">
     <Breadcrumbs slot="breadcrumb" items={[
@@ -29,68 +31,61 @@ const series = getCollectedWorks();
       <div><dt>著者</dt><dd>{series.author}</dd></div>
       <div><dt>编纂机构</dt><dd>{series.institution}</dd></div>
       <div><dt>出版机构</dt><dd>{series.publisher}</dd></div>
-      <div>
-        <dt>卷期与收录</dt>
-        <dd>
-          {series.years} · 出版社全集书目共列 {series.volumes.length} 卷；本站已据扫描本核对第 1—{series.verifiedVolumeCount} 卷，共收录 {series.totalEntryCount} 条正文篇目
-        </dd>
-      </div>
+      <div><dt>出版卷期</dt><dd>{series.years} · 共 {series.volumes.length} 卷（第 10 卷为预计 2027 年出版的出版社预告书目）</dd></div>
       <div>
         <dt>出版社书目</dt>
-        <dd><a href={series.publisherCatalogUrl}>Канон+ 出版社全集系列页面</a></dd>
+        <dd>
+          <a href={series.publisherCatalogUrl}>
+            Канон+ 出版社全集系列页面<span aria-hidden="true">{'\u202f↗'}</span>
+          </a>
+        </dd>
       </div>
     </dl>
 
     <section class="collected-works-section" aria-labelledby="volumes-heading">
       <h2 id="volumes-heading">分卷目录</h2>
       <ol class="record-list collected-works-list">
-        {series.volumes.map((volume) => (
-          <li class="collected-works-list__item">
-            <a class="collected-works-list__cover-link" href={volume.route} aria-label={`查看第 ${volume.volume} 卷《${volume.titleZh}》`}>
-              <img
-                class="collected-works-list__cover"
-                src={volume.cover.src}
-                alt={`《${series.titleZh}》第 ${volume.volume} 卷《${volume.titleZh}》封面`}
-                width={volume.cover.width}
-                height={volume.cover.height}
-                loading={volume.volume <= 2 ? 'eager' : 'lazy'}
-              />
-            </a>
-            <div class="collected-works-list__body">
-              <p class="record__meta">
-                第 {volume.volume} 卷 · {volume.firstYear}{volume.verifiedPrintYear && volume.verifiedPrintYear !== volume.firstYear ? `（核对 ${volume.verifiedPrintYear} 年印次）` : ''} · {volume.pages} 页 · ISBN {volume.isbn}
-              </p>
-              <h3 class="record__title">
-                <a href={volume.route}>{volume.titleZh}</a>
-              </h3>
-              <p class="record__original" lang="ru">{volume.originalTitle}</p>
-              <p class="record__summary">{volume.summary}</p>
-              <p class="record__meta record__meta--after">
-                {volume.verificationStatus === 'verified_local_scan'
-                  ? `已据实体本扫描件核对目录（${volume.entryCount} 篇）`
-                  : '出版社预告书目著录，全卷目录待正式印本核对后补录'}
-              </p>
-            </div>
-          </li>
-        ))}
+        {series.volumes.map((volume) => {
+          const isForthcoming = volume.verificationStatus === 'catalog_only_pending_scan';
+          const yearMeta = isForthcoming
+            ? `预计 ${volume.firstYear} 年（出版社预告书目）`
+            : `${volume.firstYear} 年`;
+          return (
+            <li class="collected-works-list__item">
+              <a class="collected-works-list__cover-link" href={volume.route} aria-label={`查看第 ${volume.volume} 卷《${volume.titleZh}》`}>
+                <img
+                  class="collected-works-list__cover"
+                  src={volume.cover.src}
+                  alt={`《${series.titleZh}》第 ${volume.volume} 卷《${volume.titleZh}》封面`}
+                  width={volume.cover.width}
+                  height={volume.cover.height}
+                  loading={volume.volume <= 2 ? 'eager' : 'lazy'}
+                />
+              </a>
+              <div class="collected-works-list__body">
+                <p class="record__meta">
+                  第 {volume.volume} 卷 · {yearMeta} · {volume.pages} 页
+                </p>
+                <h3 class="record__title">
+                  <a href={volume.route}>{volume.titleZh}</a>
+                </h3>
+                <p class="record__original" lang="ru">{volume.originalTitle}</p>
+                <p class="record__summary">{volume.summary}</p>
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </section>
 
     <section class="prose prose--page collected-works-section" aria-labelledby="scope-heading">
-      <h2 id="scope-heading">版本区分与收录口径</h2>
-      <ul>
-        {series.scopeNotes.map((note) => <li>{note}</li>)}
-      </ul>
+      <h2 id="scope-heading">版本与获取说明</h2>
       <p>
-        按体裁与创作年代整理的伊里因科夫作品总目见<a href="/ilyenkov/works/">作品目录</a>；本站制作或维护的中文成书记录见<a href="/books/">书籍栏目</a>。
+        本专题著录俄文《伊里因科夫全集》（Канон+ 版）各卷的收录篇目与卷内页码，不等同于各篇作品的首次发表版本；作品本身的体裁与初版出处可对照<a href="/ilyenkov/works/">作品目录</a>，中文译本与相关研究成书见<a href="/books/">书籍栏目</a>。
       </p>
-    </section>
-
-    <section class="prose prose--page collected-works-section" aria-labelledby="pending-heading">
-      <h2 id="pending-heading">缺失资料与待核事项</h2>
-      <ul>
-        {series.pendingNotes.map((note) => <li>{note}</li>)}
-      </ul>
+      <p>
+        本站仅公开整理本套全集的书目信息、目录索引与站内文献关联，不提供全集扫描原件或电子版下载。
+      </p>
     </section>
   </SectionLayout>
 </BaseLayout>
