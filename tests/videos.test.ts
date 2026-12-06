@@ -69,12 +69,11 @@ describe('video section and episode 001', () => {
     expect(main).toContain('href="/videos/001-who-is-ilyenkov/"');
     expect(main).toContain('/videos/001-who-is-ilyenkov/cover-16x9.png');
 
-    // 不展示内部制作编号、不设单独原图查看入口、不虚构发布日期或 BV 号
+    // 不展示内部制作编号、不设单独原图查看入口；已发布后展示发布日期
     expect(main).not.toContain('ILY-064');
     expect(main).not.toContain('学术出版物式');
     expect(main).not.toContain('cover-lightbox');
-    expect(main).not.toContain('<time');
-    expect(main).not.toMatch(/BV1[0-9A-Za-z]{8,}/);
+    expect(main).toContain('<time datetime="2026-12-06">2026-12-06</time>');
     expect(withoutStructuredData(html)).not.toMatch(/<script\b|<astro-island\b/);
   });
 
@@ -88,10 +87,12 @@ describe('video section and episode 001', () => {
     expect(text).toContain('伊里因科夫是谁？');
     expect(text).toContain('中文伊里因科夫小组');
     expect(text).toContain('33:51');
+    expect(main).toContain('<time datetime="2026-12-06">2026-12-06</time>');
     expect(main).toContain('/videos/001-who-is-ilyenkov/cover-16x9.png');
     expect(main).toContain('class="video-entrances"');
     expect(main).not.toContain('class="page-outline"');
-    expect(main).not.toMatch(/BV1[0-9A-Za-z]{8,}/);
+    expect(main).toContain('href="https://www.bilibili.com/video/BV1GwC5znEwb/"');
+    expect(text).toContain('BV1GwC5znEwb');
 
     // 公开页面不暴露内部制作编号、封面方案名、帧数、技术参数、音乐截取区间与时间轴偏移
     for (const forbidden of [

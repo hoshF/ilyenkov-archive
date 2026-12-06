@@ -8,7 +8,8 @@
   "displayDuration": "33:51",
   "duration": "33:50.7",
   "durationIso": "PT33M51S",
-  "status": "待发布",
+  "status": "已发布",
+  "published": "2026-12-06",
   "cover": {
     "src": "/videos/001-who-is-ilyenkov/cover-16x9.png",
     "width": 1920,
@@ -17,8 +18,10 @@
     "note": "ILY-064 学术出版物式"
   },
   "bilibili": {
-    "status": "待发布",
-    "note": "正式视频尚未在 B 站上线，发布后将在此补充播放链接与发布日期。"
+    "status": "已发布",
+    "url": "https://www.bilibili.com/video/BV1GwC5znEwb/",
+    "bvid": "BV1GwC5znEwb",
+    "note": "已在哔哩哔哩正式发布。"
   },
   "timeline": {
     "introOffsetSeconds": 52.5,
