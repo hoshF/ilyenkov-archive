@@ -125,7 +125,13 @@ describe('video section and episode 001', () => {
     expect(main).toContain('href="/videos/001-who-is-ilyenkov/script/"');
     expect(main).toContain('href="/videos/001-who-is-ilyenkov/sources/"');
     expect(withoutStructuredData(html)).not.toMatch(/<script\b|<astro-island\b/);
-    expect(html).toContain('"@type":"VideoObject"');
+    const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(([, content]) => JSON.parse(content));
+    const videoObject = ldBlocks
+      .flatMap((block) => block['@graph'] ?? [])
+      .find((node: Record<string, unknown>) => node['@type'] === 'VideoObject');
+    expect(videoObject).toBeDefined();
+    expect(videoObject.uploadDate).toBe('2026-12-06T00:00:00Z');
   });
 
   it('builds the verbatim script reading page with all 8 chapter headings matching overview anchor links', () => {

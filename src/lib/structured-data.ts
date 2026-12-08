@@ -137,7 +137,8 @@ export function videoNode(pageUrl: URL, video: VideoEpisode): JsonLdNode {
     inLanguage: 'zh-CN',
     duration: video.durationIso,
     thumbnailUrl: absolute(pageUrl, video.cover.src),
-    uploadDate: video.published ?? undefined,
+    // VideoObject.uploadDate 要求带时区的 ISO 8601 DateTime；UTC 零点是统一编码，不表示已知的公开时刻。
+    uploadDate: video.published ? `${video.published}T00:00:00Z` : undefined,
     contentUrl: video.bilibili.url ?? undefined,
     publisher: { '@id': organizationId(pageUrl) },
     mainEntityOfPage: { '@id': `${pageUrl.href}#webpage` },
