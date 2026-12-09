@@ -40,18 +40,26 @@ async function expectState(page: Page, filters: Record<string, string>, routes: 
 
 test('intersects keyword, category and collection, and clears incompatible filters when switching to name types', async ({ page }) => {
   await open(page);
+  expect(await page.locator('[name="collection"]').isHidden()).toBe(true);
+  expect(await page.locator('[name="type"]').isHidden()).toBe(true);
   await query(page).fill('思维');
   await expectState(page, { q: '思维' }, shared);
   await select(page, '类别').selectOption('concepts');
   await expectState(page, { q: '思维', category: 'concepts' }, shared.slice(0, 2));
-  expect(await select(page, '名称类型').isDisabled()).toBe(true);
+  expect(await select(page, '作者').isVisible()).toBe(true);
+  expect(await page.locator('[name="type"]').isHidden()).toBe(true);
+  expect(await page.locator('[name="type"]').isDisabled()).toBe(true);
   await select(page, '作者').selectOption('fixture-alpha');
   await expectState(page, { q: '思维', category: 'concepts', collection: 'fixture-alpha' }, [shared[0]]);
   await select(page, '类别').selectOption('terms');
   await expectState(page, { q: '思维', category: 'terms' }, [shared[2]]);
-  expect(await select(page, '作者').isDisabled()).toBe(true);
+  expect(await page.locator('[name="collection"]').isHidden()).toBe(true);
+  expect(await page.locator('[name="collection"]').isDisabled()).toBe(true);
+  expect(await page.locator('[name="type"]').isHidden()).toBe(true);
   await query(page).fill('测试');
   await select(page, '类别').selectOption('names');
+  expect(await select(page, '名称类型').isVisible()).toBe(true);
+  expect(await page.locator('[name="collection"]').isHidden()).toBe(true);
   await select(page, '名称类型').selectOption('person');
   await expectState(page, { q: '测试', category: 'names', type: 'person' }, [route('glossary', 'person')]);
   await select(page, '名称类型').selectOption('work');
@@ -65,8 +73,10 @@ test('restores multiple filters from the URL and after refresh', async ({ page }
   await page.reload();
   await query(page).waitFor({ state: 'visible' });
   await expectState(page, filters, [shared[0]]);
+  expect(await select(page, '作者').isVisible()).toBe(true);
   expect(await select(page, '作者').isEnabled()).toBe(true);
-  expect(await select(page, '名称类型').isDisabled()).toBe(true);
+  expect(await page.locator('[name="type"]').isHidden()).toBe(true);
+  expect(await page.locator('[name="type"]').isDisabled()).toBe(true);
 });
 
 test('restores controls and results on real back and forward navigation between explicitly established history entries', async ({ page }) => {
@@ -88,11 +98,15 @@ test('restores controls and results on real back and forward navigation between 
   await page.goBack();
   await expectState(page, first, [shared[0]]);
   expect(await page.locator('html').getAttribute('data-observed-popstates')).toBe('1');
-  expect(await select(page, '名称类型').isDisabled()).toBe(true);
+  expect(await select(page, '作者').isVisible()).toBe(true);
+  expect(await page.locator('[name="type"]').isHidden()).toBe(true);
+  expect(await page.locator('[name="type"]').isDisabled()).toBe(true);
   await page.goForward();
   await expectState(page, second, [route('glossary', 'person')]);
   expect(await page.locator('html').getAttribute('data-observed-popstates')).toBe('2');
-  expect(await select(page, '作者').isDisabled()).toBe(true);
+  expect(await select(page, '名称类型').isVisible()).toBe(true);
+  expect(await page.locator('[name="collection"]').isHidden()).toBe(true);
+  expect(await page.locator('[name="collection"]').isDisabled()).toBe(true);
 });
 
 async function composingInput(page: Page, value: string, start = false) {
@@ -160,6 +174,8 @@ test('shows no-results feedback, clears only the keyword and fully resets filter
   await expectState(page, { category: 'concepts', collection: 'fixture-alpha' }, [shared[0], route('fixture-alpha', 'action')]);
   await page.getByRole('button', { name: '重置', exact: true }).click();
   await expectState(page, {}, [...shared, route('fixture-alpha', 'action'), route('glossary', 'person'), route('glossary', 'work')], false);
-  expect(await select(page, '作者').isEnabled()).toBe(true);
-  expect(await select(page, '名称类型').isEnabled()).toBe(true);
+  expect(await page.locator('[name="collection"]').isHidden()).toBe(true);
+  expect(await page.locator('[name="collection"]').isDisabled()).toBe(true);
+  expect(await page.locator('[name="type"]').isHidden()).toBe(true);
+  expect(await page.locator('[name="type"]').isDisabled()).toBe(true);
 });

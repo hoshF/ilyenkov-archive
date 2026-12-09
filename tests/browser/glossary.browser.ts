@@ -15,9 +15,11 @@ test('loads glossary controls, filters into the URL and restores the list when c
   await page.goto('/glossary/');
   const query = page.getByRole('searchbox', { name: '搜索术语', exact: true });
   await query.waitFor({ state: 'visible' });
-  for (const name of ['类别', '作者', '名称类型']) {
-    expect(await page.getByRole('combobox', { name, exact: true }).isVisible()).toBe(true);
-  }
+  expect(await page.getByRole('combobox', { name: '类别', exact: true }).isVisible()).toBe(true);
+  expect(await page.locator('[name="collection"]').isHidden()).toBe(true);
+  expect(await page.locator('[name="type"]').isHidden()).toBe(true);
+  const firstTermLink = page.locator('.glossary-term__link').first();
+  expect(await firstTermLink.evaluate((el) => getComputedStyle(el).fontWeight)).toBe('400');
   const entries = await readEntries(page);
   const keyword = entries[0].zh_preferred;
   const expected = searchGlossary(entries, { query: keyword }).map(entry => entry.route);
@@ -28,6 +30,9 @@ test('loads glossary controls, filters into the URL and restores the list when c
   await query.fill('');
   await expect.poll(() => visibleRoutes(page)).toEqual(searchGlossary(entries).map(entry => entry.route));
   expect(new URL(page.url()).searchParams.has('q')).toBe(false);
+  const anchorHref = await firstTermLink.getAttribute('href');
+  await firstTermLink.click();
+  expect(new URL(page.url()).hash).toBe(anchorHref);
 });
 
 test('restores the glossary query, category and results after refresh', async ({ page }) => {

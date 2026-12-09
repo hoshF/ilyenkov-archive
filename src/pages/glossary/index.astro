@@ -16,7 +16,7 @@ const searchData = JSON.stringify(searchEntries)
 ---
 
 <BaseLayout jsonLd={entries.map((entry) => glossaryTermNode(new URL('/glossary/', Astro.site), entry))} title="术语库" description="查询中文译名、外文原词、词形与用法说明，可按类别、作者和名称类型筛选。">
-  <SectionLayout modifier="section-index glossary-index-page">
+  <SectionLayout modifier="section-index">
     <h1 class="visually-hidden">术语库</h1>
 
     <section class="glossary-index" data-glossary-index aria-label="术语查询">
@@ -26,55 +26,67 @@ const searchData = JSON.stringify(searchEntries)
           <input id="glossary-query" name="q" type="search" placeholder="译名、原词、词形或说明" autocomplete="off" />
           <button type="submit">搜索</button>
         </div>
-        <div class="glossary-search__filter-panel">
-          <div class="glossary-search__filters">
-          <div>
+        <div class="glossary-search__filters">
+          <div class="glossary-search__field">
             <label for="glossary-category">类别</label>
             <select id="glossary-category" name="category">
               <option value="">全部类别</option>
               {facets.categories.map((facet) => <option value={facet.id}>{facet.label}</option>)}
             </select>
           </div>
-          <div>
+          <div class="glossary-search__field" data-glossary-filter="concepts" hidden>
             <label for="glossary-collection">作者</label>
-            <select id="glossary-collection" name="collection">
+            <select id="glossary-collection" name="collection" disabled>
               <option value="">全部作者</option>
               {facets.authors.map((facet) => <option value={facet.id}>{facet.label}</option>)}
             </select>
           </div>
-          <div>
+          <div class="glossary-search__field" data-glossary-filter="names" hidden>
             <label for="glossary-type">名称类型</label>
-            <select id="glossary-type" name="type">
+            <select id="glossary-type" name="type" disabled>
               <option value="">全部类型</option>
               {facets.types.map((facet) => <option value={facet.id}>{facet.label}</option>)}
             </select>
           </div>
-          <button type="reset">重置</button>
-          </div>
+          <button class="glossary-search__reset" type="reset">重置</button>
         </div>
       </form>
-      <noscript><p>搜索与筛选需要启用 JavaScript；仍可浏览下方全部词条。</p></noscript>
+      <noscript><p class="glossary-noscript">搜索与筛选需要启用 JavaScript；仍可浏览下方全部词条。</p></noscript>
       <div class="glossary-toolbar">
         <p class="glossary-status" role="status" aria-live="polite">共 {entries.length} 个词条</p>
         <a href="/glossary.json" download>下载公开术语 JSON</a>
       </div>
-      <p data-glossary-empty hidden={entries.length > 0}>
+      <p class="glossary-empty" data-glossary-empty hidden={entries.length > 0}>
         {entries.length > 0 ? '没有找到匹配的术语，请调整关键词或筛选条件。' : '暂无公开的术语。'}
       </p>
       <ul class="glossary-list" role="list" data-glossary-list>
-        {entries.map((entry) => (
-          <li id={entry.route.split('#')[1]} data-glossary-entry={entry.route}>
-            <article class="glossary-row">
-              <div>
-                <h2>{entry.zh_preferred}</h2>
-                {entry.zh_alternatives.length > 0 && <p class="glossary-row__secondary">异译：{entry.zh_alternatives.join('；')}</p>}
-                <p class="glossary-list__context"><span>{entry.categoryLabel}</span>{entry.category === 'concepts' && <span>{entry.collectionLabel}</span>}{entry.category === 'names' && entry.type && <span>{NAME_TYPE_LABELS[entry.type]}</span>}</p>
-              </div>
-              <div><p class="glossary-list__original"><bdi dir="auto">{entry.canonical}</bdi></p>{entry.forms.length > 0 && <p class="glossary-row__secondary">词形：{entry.forms.map((form, index) => <><bdi dir="auto">{form}</bdi>{index < entry.forms.length - 1 && '；'}</>)}</p>}</div>
-              <div>{entry.notes && <p class="glossary-row__notes">{entry.notes}</p>}</div>
-            </article>
-          </li>
-        ))}
+        {entries.map((entry) => {
+          const anchorId = entry.route.split('#')[1]!;
+          return (
+            <li id={anchorId} data-glossary-entry={entry.route}>
+              <article class="glossary-row">
+                <div>
+                  <h2><a class="glossary-term__link" href={`#${anchorId}`}>{entry.zh_preferred}</a></h2>
+                  {entry.zh_alternatives.length > 0 && <p class="glossary-row__secondary">异译：{entry.zh_alternatives.join('；')}</p>}
+                  <p class="glossary-list__context">
+                    <span>{entry.categoryLabel}</span>
+                    {entry.category === 'concepts' && <><span aria-hidden="true"> · </span><span>{entry.collectionLabel}</span></>}
+                    {entry.category === 'names' && entry.type && <><span aria-hidden="true"> · </span><span>{NAME_TYPE_LABELS[entry.type]}</span></>}
+                  </p>
+                </div>
+                <div>
+                  <p class="glossary-list__original"><bdi dir="auto">{entry.canonical}</bdi></p>
+                  {entry.forms.length > 0 && <p class="glossary-row__secondary">词形：{entry.forms.map((form, index) => <><bdi dir="auto">{form}</bdi>{index < entry.forms.length - 1 && '；'}</>)}</p>}
+                </div>
+                {entry.notes && (
+                  <div>
+                    <p class="glossary-row__notes">{entry.notes}</p>
+                  </div>
+                )}
+              </article>
+            </li>
+          );
+        })}
       </ul>
       <script is:inline type="application/json" data-glossary-data set:html={searchData} />
     </section>
@@ -91,6 +103,8 @@ const searchData = JSON.stringify(searchEntries)
     const category = form.querySelector<HTMLSelectElement>('[name="category"]')!;
     const collection = form.querySelector<HTMLSelectElement>('[name="collection"]')!;
     const type = form.querySelector<HTMLSelectElement>('[name="type"]')!;
+    const authorField = form.querySelector<HTMLElement>('[data-glossary-filter="concepts"]')!;
+    const typeField = form.querySelector<HTMLElement>('[data-glossary-filter="names"]')!;
     const status = root.querySelector<HTMLElement>('[role="status"]')!;
     const empty = root.querySelector<HTMLElement>('[data-glossary-empty]')!;
     const list = root.querySelector<HTMLUListElement>('[data-glossary-list]')!;
@@ -99,10 +113,14 @@ const searchData = JSON.stringify(searchEntries)
       .map((item) => [item.dataset.glossaryEntry!, item]));
 
     const syncFilters = () => {
-      collection.disabled = category.value !== '' && category.value !== 'concepts';
-      type.disabled = category.value !== '' && category.value !== 'names';
-      if (collection.disabled) collection.value = '';
-      if (type.disabled) type.value = '';
+      const showAuthor = category.value === 'concepts';
+      const showType = category.value === 'names';
+      authorField.hidden = !showAuthor;
+      collection.disabled = !showAuthor;
+      if (!showAuthor) collection.value = '';
+      typeField.hidden = !showType;
+      type.disabled = !showType;
+      if (!showType) type.value = '';
     };
 
     const update = (saveLocation = true) => {
@@ -178,40 +196,66 @@ const searchData = JSON.stringify(searchEntries)
 </script>
 
 <style>
-  .glossary-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.45fr); gap: 24px; }
-  .glossary-row > div { min-width: 0; overflow-wrap: anywhere; }
-  .glossary-row p { margin: 0; }
-  .glossary-row .glossary-row__secondary, .glossary-row .glossary-list__context { margin-top: 8px; }
-  .glossary-row__secondary { color: var(--muted); font-size: var(--text-meta); }
-  .glossary-row__notes { color: var(--ink-soft); font-size: var(--text-body); white-space: pre-wrap; }
-  @media (max-width: 700px) { .glossary-row { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
   .glossary-index [hidden] { display: none; }
-  .glossary-search { margin-bottom: 16px; }
-  .glossary-search label { display: block; margin-bottom: 8px; font-size: var(--text-meta); color: var(--ink-soft); }
+  .glossary-search { margin-bottom: 20px; }
+  .glossary-search label { display: block; margin-bottom: 6px; font-size: var(--text-meta); color: var(--ink-soft); }
   .glossary-search__query { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
   .glossary-search input, .glossary-search select, .glossary-search button {
     min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--control-border);
     border-radius: 3px; background: var(--control-bg); color: var(--ink); font: inherit;
   }
   .glossary-search select { width: 100%; }
-  .glossary-search button { cursor: pointer; }
-  .glossary-search select:disabled { background: var(--paper); color: var(--muted); }
+  .glossary-search button { padding: 10px 16px; cursor: pointer; }
+  .glossary-search__reset { color: var(--ink-soft); }
+  .glossary-search__reset:hover { color: var(--ink); border-color: var(--line-strong); }
   .glossary-search input:focus-visible, .glossary-search select:focus-visible, .glossary-search button:focus-visible {
     outline: 2px solid var(--accent); outline-offset: 2px;
   }
-  .glossary-search__filter-panel { margin-top: 8px; }
-  .glossary-search__filter-panel summary { min-height: 44px; padding: 12px 0; color: var(--accent); font-size: var(--text-meta); cursor: pointer; overflow-wrap: anywhere; }
-  .glossary-search__filter-panel summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .glossary-search__filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 12px; margin-top: 8px; }
-  .glossary-toolbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 8px; font-size: var(--text-meta); }
-  .glossary-status { margin: 0; color: var(--muted); }
+  .glossary-search__filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 12px; }
+  .glossary-search__field { flex: 1 1 12rem; max-width: 16rem; min-width: 0; }
+  .glossary-noscript { margin: 0 0 12px; color: var(--muted); font-size: var(--text-meta); }
+  .glossary-toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: 6px 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: var(--text-meta);
+  }
+  .glossary-status { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .glossary-empty { margin: 24px 0 0; color: var(--muted); font-size: var(--text-body); }
   .glossary-list { margin: 0; padding: 0; list-style: none; }
-  .glossary-list li { padding: 16px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-  .glossary-list h2 { margin: 0; color: var(--accent); font-size: var(--text-item); line-height: 1.5; }
-  .glossary-list__original { margin: 6px 0 0; color: var(--ink-strong); font-size: var(--text-body); line-height: 1.6; }
-  .glossary-list__context { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; color: var(--muted); font-size: var(--text-meta); line-height: 1.6; }
+  .glossary-list li {
+    padding: 16px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere;
+    scroll-margin-top: 24px;
+  }
+  .glossary-list li:last-child { border-bottom: 0; }
+  .glossary-list li:target { position: relative; }
+  .glossary-list li:target::before {
+    content: ""; position: absolute; top: 16px; bottom: 16px; left: -12px; width: 2px; background: var(--accent);
+  }
+  .glossary-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.45fr);
+    gap: 24px; align-items: start;
+  }
+  .glossary-row > div { min-width: 0; overflow-wrap: anywhere; }
+  .glossary-row p { margin: 0; }
+  .glossary-list h2 { margin: 0; font-size: var(--text-item); font-weight: 400; line-height: 1.5; }
+  .glossary-term__link { color: var(--accent); font-weight: 400; text-decoration: none; }
+  .glossary-term__link:hover {
+    color: var(--accent-hover); text-decoration-line: underline; text-decoration-thickness: 1px;
+    text-underline-offset: .24em; text-decoration-color: currentColor;
+  }
+  .glossary-list__original { color: var(--ink-strong); font-size: var(--text-body); line-height: 1.5; }
+  .glossary-row .glossary-row__secondary {
+    margin-top: 4px; color: var(--muted); font-size: var(--text-meta); line-height: 1.55;
+  }
+  .glossary-row .glossary-list__context {
+    margin-top: 6px; color: var(--muted); font-size: var(--text-meta); line-height: 1.5;
+  }
+  .glossary-row__notes { color: var(--ink-soft); font-size: var(--text-meta); line-height: 1.65; white-space: pre-wrap; }
+  @media (max-width: 700px) {
+    .glossary-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .glossary-list li:target::before { left: -8px; }
+  }
   @media (max-width: 600px) {
-    .glossary-search__filters { grid-template-columns: minmax(0, 1fr); }
-    .glossary-search__filters button { justify-self: start; }
+    .glossary-search__field { flex: 1 1 100%; max-width: none; }
+    .glossary-search__reset { align-self: flex-start; }
   }
 </style>

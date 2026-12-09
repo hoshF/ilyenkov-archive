@@ -13,7 +13,9 @@ describe('single page glossary', () => {
       const id = entry.route.split('#')[1];
       expect(html).toContain(`id="${id}"`);
       expect(html).toContain(`data-glossary-entry="${entry.route}"`);
+      expect(html).toContain(`href="#${id}"`);
     }
+    expect(html).not.toContain('glossary-index-page');
     expect(existsSync('dist/glossary/ilyenkov/ideal/index.html')).toBe(false);
     expect(html).toContain('href="/glossary.json"');
     expect(html).toContain('data-glossary-data');
