@@ -105,7 +105,7 @@ describe('video section and episode 001', () => {
       '52.5 秒',
       '37.3 秒',
       '00:00.00–00:51.60',
-      '00:15.00–02:40.20',
+      '00:15.00–02:41.00',
       'Agent 辅助制作',
     ]) {
       expect(text, `public episode page should not expose ${forbidden}`).not.toContain(forbidden);
@@ -116,9 +116,9 @@ describe('video section and episode 001', () => {
       expect(text, stamp).toContain(stamp);
     }
 
-    // 三类音乐署名
+    // 两首音乐署名（正文不配乐）
     expect(text).toContain('Mansun — Soundtrack 4 2 Lovers');
-    expect(text).toContain('Richard Wagner — 管弦乐选段');
+    expect(text).not.toContain('Richard Wagner');
     expect(text).toContain('fingerspit — The Red Strings Club');
 
     // 子页链接与纯静态边界
